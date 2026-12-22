@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《矿产勘查学》期末复习学术工作台 · 福州大学紫金地矿</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- KaTeX CDN（在线时启用高清公式渲染；离线时自动无缝切换内置学术数学排版引擎） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- 顶部极细阅读进度条 -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="readingProgressFill"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- 左侧极简固定导航栏：按章节一站式精学 + 按题型刷题 + 全真模拟 -->
+    <aside class="sidebar" id="sidebar" aria-label="课程导航">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-mark">矿</div>
+          <div>
+            <div class="brand-title">矿产勘查学 · 期末工作台</div>
+            <div class="brand-subtitle">图文大白话合一 · 闭卷70%提分</div>
+          </div>
+        </div>
+        <button class="search-trigger" id="openSearchBtn" type="button" title="全局快捷搜索 (Ctrl+K)">
+          <span>🔍 全局检索考点 / 术语 / 配图</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">工作台总览</div>
+        <button class="nav-item active" data-route="overview" type="button">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>复习总览与进度</span>
+          <span class="nav-item-meta">7章</span>
+        </button>
+
+        <div class="nav-group-label">一、按章节一站式精学（文+图+大白话）</div>
+        <button class="nav-item" data-route="chapter" data-chapter="ch1" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">01</span>
+          <span>第1章 · 绪论</span>
+          <span class="nav-item-meta">8点·2图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch2" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">02</span>
+          <span>第2章 · 矿床类型</span>
+          <span class="nav-item-meta">6点·1图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch3" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">03</span>
+          <span>第3章 · 勘查技术方法</span>
+          <span class="nav-item-meta">8点·2图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch4" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">04</span>
+          <span>第4章 · 矿产预测理论</span>
+          <span class="nav-item-meta">6点·2图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch5" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">05</span>
+          <span>第5章 · 矿体地质研究</span>
+          <span class="nav-item-meta">5点·3图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch6" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">06</span>
+          <span>第6章 · 勘查工程系统</span>
+          <span class="nav-item-meta">5点·2图</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch7" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">07</span>
+          <span>第7章 · 质量研究与取样</span>
+          <span class="nav-item-meta">5点·2图</span>
+        </button>
+
+        <div class="nav-group-label">二、按期末 6 大题型刷题</div>
+        <button class="nav-item" data-route="exam-types" data-subtab="cloze" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">一</span>
+          <span>填空题（20分）</span>
+          <span class="nav-item-meta">48条</span>
+        </button>
+        <button class="nav-item" data-route="exam-types" data-subtab="choice" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">二</span>
+          <span>选择题（20分）</span>
+          <span class="nav-item-meta">8表16题</span>
+        </button>
+        <button class="nav-item" data-route="exam-types" data-subtab="judge" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">三</span>
+          <span>判断题（10分）</span>
+          <span class="nav-item-meta">26陷阱</span>
+        </button>
+        <button class="nav-item" data-route="exam-types" data-subtab="short" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">四</span>
+          <span>简答题（20分）</span>
+          <span class="nav-item-meta">18道</span>
+        </button>
+        <button class="nav-item" data-route="exam-types" data-subtab="calc" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">五</span>
+          <span>计算题（10分）</span>
+          <span class="nav-item-meta">7原例</span>
+        </button>
+        <button class="nav-item" data-route="exam-types" data-subtab="essay" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">六</span>
+          <span>论述题（20分）</span>
+          <span class="nav-item-meta">6范文</span>
+        </button>
+
+        <div class="nav-group-label">三、两套全真期末模拟卷</div>
+        <button class="nav-item" data-route="mock-exams" data-mock="exam-a" type="button">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>模拟卷 A（基础重点）</span>
+          <span class="nav-item-meta">100分</span>
+        </button>
+        <button class="nav-item" data-route="mock-exams" data-mock="exam-b" type="button">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>模拟卷 B（综合拔高）</span>
+          <span class="nav-item-meta">100分</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mastery-mini">
+          <div class="mastery-mini-row">
+            <span>全局复习掌握度</span>
+            <strong id="sidebarMasteryText">0 / 107 (0%)</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-value" id="sidebarMasteryFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧宽敞阅读工作区 -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggleSidebarBtn" type="button" title="折叠/展开侧边栏">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb" id="topbarBreadcrumb">
+            <span>矿产勘查学</span>
+            <span>/</span>
+            <strong>复习总览</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="topbarSearchBtn" type="button" title="全局搜索 (Ctrl+K)">
+            <span>🔍 搜索</span>
+            <span class="kbd-badge">Ctrl+K</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="切换浅色/深色模式">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">深色模式</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="mainContent" tabindex="-1">
+        <!-- 动态渲染区 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 全局快捷搜索弹窗 (Cmd/Ctrl + K) -->
+  <div class="modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true" aria-label="全局快捷搜索">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span style="color:var(--text-muted)">🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="输入关键词，如：切乔特、122b、相依系数、换层孔深、勘查类型、重砂..." autocomplete="off" />
+        <span class="kbd-badge">ESC</span>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- 配图高清灯箱放大弹窗 -->
+  <div class="modal-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="配图放大预览">
+    <div class="lightbox-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <div>
+          <strong id="lightboxTitle" style="font-size:16px;"></strong>
+          <div id="lightboxSource" style="font-size:12px;color:var(--text-muted);margin-top:2px;"></div>
+        </div>
+        <button class="icon-btn" id="closeLightboxBtn" type="button">✕ 关闭 (ESC)</button>
+      </div>
+      <div id="lightboxBody" style="background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:10px;padding:12px;"></div>
+      <div id="lightboxCaption" class="diagram-caption"></div>
+    </div>
+  </div>
+
+  <!-- 全部本地静态数据与控制脚本（非 module，支持直接双击 file:// 运行） -->
+  <script src="js/data-highlights.js"></script>
+  <script src="js/data-dictionary.js"></script>
+  <script src="js/data-exam-types.js"></script>
+  <script src="js/data-diagrams.js"></script>
+  <script src="js/data-mock-exams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
