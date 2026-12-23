@@ -83,9 +83,11 @@
     exams: loadJSON(STORAGE_EXAMS, {}),
     // 章节精学筛选
     chOnlyStar3: false,
+    chOnlyTocStar: false,
     chOnlyTodo: false,
     openTerms: {},              // { 'dict-1': true }
     expandAllTerms: false,
+    ch5TableTab: 't54',         // 't52' | 't53' | 't54' | 't58'
     // 模块：按题型刷题
     examTypeTab: 'cloze',       // 'cloze' | 'choice' | 'judge' | 'short' | 'calc' | 'essay'
     examTypeChapter: 'all',
@@ -392,26 +394,27 @@
   function renderOverview() {
     const { done, total, pct } = getMasteryStats();
     const star3Count = HIGHLIGHTS.filter(h => h.importance >= 3).length;
+    const tocStarCount = HIGHLIGHTS.filter(h => !!h.tocMark).length;
 
     return `
       <div class="page-header">
         <div class="page-eyebrow">福州大学紫金地矿 · 资源勘查工程 · 期末闭卷冲刺工作台</div>
         <h1 class="page-title">《矿产勘查学》图文一体化期末复习工作台</h1>
         <p class="page-desc">
-          已完整解析老师 <strong>20 份授课课件（第 1–7 章，1,075 页）</strong>。现在按章节将<strong>标色原话、大白话与类比、14 张真实立体地质插画、40 个易混术语口诀</strong>直接融合在对应知识点位置，一页看透一整章，无需来回翻找；学完即刷 6 大题型与两套 100 分全真模拟卷。
+          已逐页审查老师全部 <strong>20 份授课课件（第 1–7 章，1,075 页）</strong>及每章目录与小结。按章节将<strong>目录标星(★)/标「重」「难」核心重点、标色原话、大白话与类比、${DIAGRAMS.length} 张真实立体地质插画、${DICTIONARY.length} 个易混术语口诀</strong>直接融合在对应知识点位置，并内置<strong>第 5 章计算题保姆级专题与 16 点课后大作业全解</strong>。
         </p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">标色高频考点</div>
+          <div class="stat-label">标色 &amp; 目录标星考点</div>
           <div class="stat-value">${HIGHLIGHTS.length} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">条</span></div>
-          <div class="stat-sub">⭐⭐⭐ 必考 ${star3Count} 条 · 全配大白话</div>
+          <div class="stat-sub">★/重/难 ${tocStarCount} 条 · ⭐⭐⭐必考 ${star3Count} 条</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">实景地质插画 &amp; 原理图</div>
+          <div class="stat-label">实景地质插画 &amp; 作业标准图</div>
           <div class="stat-value">${DIAGRAMS.length} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">张</span></div>
-          <div class="stat-sub">直接嵌在对应章节知识点旁</div>
+          <div class="stat-sub">含第5章16点大作业精确坐标曲线图</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">内联易混术语与口诀</div>
@@ -422,6 +425,32 @@
           <div class="stat-label">全局复习掌握度</div>
           <div class="stat-value">${pct}%</div>
           <div class="stat-sub">已掌握 ${done} / ${total} 项（本地保存）</div>
+        </div>
+      </div>
+
+      <!-- 课件目录标星(★) / 标「重」「难」核心考点地图（按老师原始 PPT 目录提取） -->
+      <div class="toc-priority-banner">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-toc-star">★ 课件目录特殊标记核查</span>
+              <strong style="font-size:15.5px;">全书 20 份课件目录中标红星（★）、标「重」/「难」及课后作业清单</strong>
+            </div>
+            <p style="margin:4px 0 0;font-size:12.8px;color:var(--text-muted);">
+              逐页核对老师原版 PPT 目录页图形徽章（红星 ★、红色盾牌「重」与「难」）及章节小结，点击任意章节直达核心复习区：
+            </p>
+          </div>
+          <button type="button" class="icon-btn primary" data-jump-ch5-calc="1">🔥 直达第5章计算专题 &amp; 16点大作业 →</button>
+        </div>
+        <div class="toc-priority-grid">
+          ${CHAPTERS.map(c => `
+            <button type="button" class="toc-priority-row" data-open-chapter="${c.id}">
+              <span class="mono" style="font-weight:700;color:var(--accent-text);flex-shrink:0;">${c.num}</span>
+              <span style="display:flex;flex-wrap:wrap;gap:5px;">
+                ${(c.tocPriority || []).map(tp => `<span class="pill ${tp.includes('★') || tp.includes('重') ? 'pill-toc-star' : tp.includes('难') ? 'pill-purple' : 'pill-amber'}" style="font-size:11.5px;">${tp}</span>`).join('')}
+              </span>
+            </button>
+          `).join('')}
         </div>
       </div>
 
@@ -468,6 +497,11 @@
                 <span class="pill pill-blue">${c.tag}</span>
               </div>
               <p style="font-size:12.5px;font-family:var(--font-mono);color:var(--text-faint);">${c.files.join(' · ')}</p>
+              ${(c.tocPriority && c.tocPriority.length) ? `
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;">
+                  ${c.tocPriority.map(tp => `<span class="pill ${tp.includes('★') || tp.includes('重') ? 'pill-toc-star' : 'pill-amber'}" style="font-size:11px;">${tp}</span>`).join('')}
+                </div>
+              ` : ''}
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
                 <span style="font-size:12.5px;color:var(--text-secondary);">
                   <strong>${cm.total}</strong> 标色考点 · <strong>${figCount}</strong> 实景配图 · <strong>${termCount}</strong> 易混术语
@@ -492,7 +526,7 @@
             <h3>按期末 6 大题型逐步击破</h3>
             <span class="pill pill-amber">直击采分点</span>
           </div>
-          <p>48 条磨砂挖空、8 张易混对比表+16 单选、26 陷阱判断、18 简答口诀、11 公式+7 课件原例+在线验算台、6 篇总分总论述范文。</p>
+          <p>48 条磨砂挖空、8 张易混对比表+16 单选、26 陷阱判断、18 简答口诀、12 组公式+9 道课件原例与16点作业精讲+在线验算台、6 篇总分总论述范文。</p>
         </button>
 
         <button type="button" class="module-entry" data-jump-route="mock-exams" data-jump-mock="exam-a">
@@ -519,6 +553,7 @@
     const allInChapter = HIGHLIGHTS.filter(h => h.chapter === chObj.id);
     const filtered = allInChapter.filter(h => {
       if (state.chOnlyStar3 && h.importance < 3) return false;
+      if (state.chOnlyTocStar && !h.tocMark) return false;
       if (state.chOnlyTodo && state.mastered[h.id]) return false;
       return true;
     });
@@ -526,6 +561,7 @@
     const cm = getChapterMastery(chObj.id);
     const chFigs = DIAGRAMS.filter(d => d.chapter === chObj.id).length;
     const chTerms = DICTIONARY.filter(d => d.chapter === chObj.id).length;
+    const chTocStarCount = allInChapter.filter(h => !!h.tocMark).length;
 
     const colorPillMap = {
       red: 'pill-red',
@@ -548,6 +584,12 @@
             <p style="margin:6px 0 0;font-size:12.5px;font-family:var(--font-mono);color:var(--text-muted);">
               对应课件：${chObj.files.join(' · ')}（共 ${chObj.pages} 页）
             </p>
+            ${(chObj.tocPriority && chObj.tocPriority.length) ? `
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;">
+                <span style="font-size:12px;font-weight:700;color:var(--text-muted);">原课件目录重点标记：</span>
+                ${chObj.tocPriority.map(tp => `<span class="pill ${tp.includes('★') || tp.includes('重') ? 'pill-toc-star' : tp.includes('难') ? 'pill-purple' : 'pill-amber'}">${tp}</span>`).join('')}
+              </div>
+            ` : ''}
           </div>
           <div style="min-width:170px;">
             <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:5px;">
@@ -558,29 +600,33 @@
           </div>
         </div>
 
-        <!-- 本章知识点快捷定位条（带🖼标记表示含实景配图） -->
+        <!-- 本章知识点快捷定位条（带★标记目录重点、🖼标记含实景配图） -->
         <div class="chapter-toc-strip">
           ${allInChapter.map((h, i) => {
             const hasFig = !!(HIGHLIGHT_DIAGRAMS_MAP[h.id] && HIGHLIGHT_DIAGRAMS_MAP[h.id].length);
-            return `<button type="button" class="toc-pill ${hasFig ? 'has-fig' : ''}" data-scroll-to="${h.id}">
+            const isToc = !!h.tocMark;
+            return `<button type="button" class="toc-pill ${hasFig ? 'has-fig' : ''} ${isToc ? 'is-toc-star' : ''}" data-scroll-to="${h.id}">
               <span class="mono" style="opacity:0.65;">${i + 1}.</span>
+              ${isToc ? '<span style="color:var(--pill-red-text);font-weight:700;">★</span>' : ''}
               <span>${h.title.length > 20 ? h.title.slice(0, 20) + '…' : h.title}</span>
             </button>`;
           }).join('')}
+          ${chObj.id === 'ch5' ? `<button type="button" class="toc-pill is-toc-star" data-scroll-to="ch5-calc-mastery" style="font-weight:700;">🔥 第5章计算保姆级专题 &amp; 16点大作业</button>` : ''}
         </div>
       </section>
 
       <!-- 极简筛选栏 -->
       <div class="toolbar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${chTocStarCount > 0 ? `<button type="button" class="chip ${state.chOnlyTocStar ? 'active' : ''}" id="toggleChTocStar">★ 仅看目录标星/重/难 (${chTocStarCount})</button>` : ''}
           <button type="button" class="chip ${state.chOnlyStar3 ? 'active' : ''}" id="toggleChStar3">仅看 ⭐⭐⭐ 必考</button>
           <button type="button" class="chip ${state.chOnlyTodo ? 'active' : ''}" id="toggleChTodo">仅看待巩固</button>
           <button type="button" class="chip ${state.expandAllTerms ? 'active' : ''}" id="toggleExpandAllTerms">
             ${state.expandAllTerms ? '收起全部术语详情' : '展开全部术语详情'}
           </button>
         </div>
-        <button type="button" class="icon-btn" data-jump-route="exam-types" data-jump-subtab="cloze" data-jump-et-ch="${chObj.id}">
-          🎯 去刷${chObj.num}对应填空/选择/判断 →
+        <button type="button" class="icon-btn" data-jump-route="exam-types" data-jump-subtab="${chObj.id === 'ch5' ? 'calc' : 'cloze'}" data-jump-et-ch="${chObj.id}">
+          ${chObj.id === 'ch5' ? '🧮 打开第5章全套在线验算台 →' : `🎯 去刷${chObj.num}对应填空/选择/判断 →`}
         </button>
       </div>
 
@@ -597,6 +643,7 @@
               <div class="hl-card-header">
                 <div>
                   <div class="hl-card-title-row">
+                    ${item.tocMark ? `<span class="pill pill-toc-star">★ ${item.tocMark}</span>` : ''}
                     <span class="pill ${colorPillMap[item.colorTag] || 'pill-red'}">【${item.colorLabel}】</span>
                     <span class="pill pill-amber">${starsHTML(item.importance)}</span>
                     ${figs.length ? '<span class="pill pill-green">含真实插画</span>' : ''}
@@ -678,6 +725,8 @@
           `;
         }).join('')}
 
+      ${chObj.id === 'ch5' ? renderCh5CalculationDeepDive('ch5') : ''}
+
       <!-- 章节底部无缝切换条 -->
       <div class="chapter-pager">
         ${prevCh
@@ -687,6 +736,180 @@
           ? `<button type="button" class="icon-btn primary" data-open-chapter="${nextCh.id}">下一章：${nextCh.num} ${nextCh.title} →</button>`
           : `<button type="button" class="icon-btn primary" data-jump-route="exam-types" data-jump-subtab="cloze">全书学完！去按 6 大题型刷题 →</button>`}
       </div>
+    `;
+  }
+
+  // ========================================================================
+  // 🔥 第 5 章计算题保姆级通关专题（同步嵌入第 5 章精学 & 计算题专区）
+  // ========================================================================
+  function renderCh5CalculationDeepDive(context) {
+    const deep = EXAM_TYPES.calculations && EXAM_TYPES.calculations.ch5DeepDive;
+    if (!deep) return '';
+    const hw = deep.homework16;
+    const hwFig = DIAGRAMS.find(d => d.id === 'fig-ch5-hw16');
+    const activeTab = state.ch5TableTab || 't54';
+    const curTbl = deep.tables[activeTab] || deep.tables.t54;
+    const secId = context === 'ch5' ? 'ch5-calc-mastery' : 'calc-ch5-mastery';
+
+    return `
+      <section class="ch5-deep-dive" id="${secId}">
+        <div class="ch5-deep-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="pill pill-toc-star">★ 第5章期末计算题主战场</span>
+              <span class="pill pill-red">5.3 全部 8 节标 ※ · 必考计算</span>
+            </div>
+            <h2 style="margin:0;font-size:20px;line-height:1.35;">第 5 章计算题保姆级讲透：公式全景 + 4 张必查分级表 + 16 点课后大作业全解</h2>
+            <p style="margin:6px 0 0;font-size:13.5px;color:var(--text-secondary);">
+              期末计算题核心出题源！一页打通“变化性质（3法）”与“变化程度（5法）”全套公式、查表标准与课后 16 点金矿作业完整手算过程。
+            </p>
+          </div>
+          ${context === 'ch5'
+            ? `<button type="button" class="icon-btn primary" data-jump-route="exam-types" data-jump-subtab="calc" data-load-hw16="1">🧮 打开在线验算台跑 16 点作业 →</button>`
+            : `<button type="button" class="icon-btn primary" data-var-preset="2, 4, 3, 7, 1, 6, 4, 9, 6, 7, 3, 8, 1, 6, 2, 3" data-scroll-to="calcWidgetBox">⚡ 一键载入 16 点作业到上方验算台</button>`}
+        </div>
+
+        <!-- 1. 八大数学表征方法全景对照表（变化性质 vs 变化程度） -->
+        <div class="ch5-sub-block">
+          <div class="ch5-sub-title">一、第 5 章 8 大数学表征方法全景对照（一眼分清：谁管“变化性质”？谁管“变化程度”？）</div>
+          <div class="hw-table-wrap">
+            <table class="hw-table">
+              <thead>
+                <tr>
+                  <th style="width:78px;">归属维度</th>
+                  <th style="width:180px;">课件方法（全标※）</th>
+                  <th style="width:210px;">核心公式</th>
+                  <th>大白话作用（测什么）</th>
+                  <th>考场必记易错点与局限</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${deep.roadmap.map(r => `
+                  <tr>
+                    <td><span class="pill ${r.cat === '变化性质' ? 'pill-blue' : 'pill-amber'}">${r.cat}</span></td>
+                    <td><strong>${r.method}</strong></td>
+                    <td class="mono" style="font-size:12px;color:var(--accent-text);">${r.formula}</td>
+                    <td>${r.role}</td>
+                    <td style="color:var(--pill-red-text);font-size:12.5px;">${r.pitfall}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. 课件 4 张必查分级标准表（Tab 切换） -->
+        <div class="ch5-sub-block">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <div class="ch5-sub-title" style="margin:0;">二、第 5 章必查 4 张分级表（计算完数字必须对照查表写中文结论！）</div>
+            <div class="tabs-bar">
+              <button type="button" class="tab-btn ${activeTab === 't52' ? 'active' : ''}" data-ch5-tbl="t52">表5-2 (指数 t)</button>
+              <button type="button" class="tab-btn ${activeTab === 't53' ? 'active' : ''}" data-ch5-tbl="t53">表5-3 (单项 C₁/C₂)</button>
+              <button type="button" class="tab-btn ${activeTab === 't54' ? 'active' : ''}" data-ch5-tbl="t54">表5-4 (综合 Ⅰ~Ⅴ类)</button>
+              <button type="button" class="tab-btn ${activeTab === 't58' ? 'active' : ''}" data-ch5-tbl="t58">表5-8 (含矿系数 Kp)</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <strong style="font-size:13.8px;color:var(--text-primary);">${curTbl.title}</strong>
+            <span class="mono" style="font-size:11.5px;color:var(--text-faint);">来源：${curTbl.source}</span>
+          </div>
+          <div class="hw-table-wrap">
+            <table class="hw-table">
+              <thead>
+                <tr>${curTbl.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${curTbl.rows.map(row => {
+                  const isStar = row.some(c => String(c).includes('★') || String(c).includes('原例'));
+                  return `<tr class="${isStar ? 'hw-row-highlight' : ''}">${row.map((cell, ci) => `<td class="${ci === 0 ? 'mono' : ''}" style="${ci === 0 ? 'font-weight:700;text-align:center;' : ''}">${cell}</td>`).join('')}</tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. 课后经典大作业全解：16 点河北金矿 -->
+        <div class="ch5-sub-block">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <div class="ch5-sub-title" style="margin:0;">三、${hw.title}</div>
+            <span class="mono" style="font-size:11.5px;color:var(--text-faint);">${hw.source}</span>
+          </div>
+          <div style="background:var(--bg-subtle);border:1px solid var(--border-subtle);border-radius:10px;padding:13px 16px;font-size:13.6px;line-height:1.72;margin-bottom:14px;">
+            <strong>【完整题干】</strong>${hw.stem}
+          </div>
+
+          <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--text-primary);">
+            📊 表 2 · 某金矿体品位平差与离差平方完整手算答案表（16 行 × 7 列 + 逐点单调性判定）
+          </div>
+          <div class="hw-table-wrap">
+            <table class="hw-table hw-table-compact">
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>品位 C<br><span style="font-weight:400;font-size:11px;">(×10⁻⁶)</span></th>
+                  <th>平差样品号</th>
+                  <th>一次平差<br>C₁</th>
+                  <th>二次平差<br>C₂</th>
+                  <th>品位离差平方<br>(Cᵢ - C̄)²</th>
+                  <th>二次平差离差平方<br>(C₂ᵢ - C̄₂)²</th>
+                  <th>原始 vs C₂ 拐点与相依判定</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${hw.table2Rows.map(r => {
+                  const isPeak = r[0] === 8 || r[0] === 4 || r[0] === 5;
+                  return `
+                    <tr class="${r[0] === 8 ? 'hw-row-highlight' : ''}">
+                      <td class="mono" style="text-align:center;font-weight:700;">${r[0]}</td>
+                      <td class="mono" style="text-align:center;font-weight:700;">${r[1]}</td>
+                      <td class="mono" style="text-align:center;">${r[2]}</td>
+                      <td class="mono" style="text-align:center;">${r[3]}</td>
+                      <td class="mono" style="text-align:center;font-weight:700;color:${isPeak ? 'var(--pill-red-text)' : 'var(--accent-text)'};">${r[4]}</td>
+                      <td class="mono" style="text-align:center;">${r[5]}</td>
+                      <td class="mono" style="text-align:center;">${r[6]}</td>
+                      <td style="font-size:12px;">${r[7]}</td>
+                    </tr>
+                  `;
+                }).join('')}
+                <tr class="hw-row-summary">
+                  <td colspan="1" style="text-align:center;"><strong>合计/均值</strong></td>
+                  <td class="mono" style="text-align:center;">Σ=<strong>${hw.summaryRow.sumC}</strong><br>C̄=<strong>${hw.summaryRow.meanC}</strong></td>
+                  <td style="text-align:center;font-size:11.5px;">均值严格守恒<br>C̄=C̄₁=C̄₂=4.50</td>
+                  <td class="mono" style="text-align:center;">Σ=${hw.summaryRow.sumC1}</td>
+                  <td class="mono" style="text-align:center;">Σ=<strong>72.00</strong><br>C̄₂=<strong>4.50</strong></td>
+                  <td class="mono" style="text-align:center;"><strong>Σ = ${hw.summaryRow.sumD1}</strong><br><span style="font-size:11px;">σ=2.53, V=56.2%</span></td>
+                  <td class="mono" style="text-align:center;"><strong>Σ = ${hw.summaryRow.sumD2}</strong><br><span style="font-size:11px;">降幅 76.8%!</span></td>
+                  <td style="font-size:12px;"><strong>原始：14折返 / 0相依</strong><br><strong>C₂：3拐点(4,5,8) / 11相依</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ch5-pitfall-note">${hw.pitfallTip}</div>
+
+          ${(context === 'calc' && hwFig) ? `
+            <div class="kp-figure" style="margin:16px 0;">
+              <div class="kp-figure-head">
+                <span class="kp-figure-title"><span>📈</span><span>${hwFig.title}</span></span>
+                <button type="button" class="icon-btn" data-zoom-diag="${hwFig.id}" style="height:28px;font-size:12px;">🔍 全屏放大看细节</button>
+              </div>
+              <div class="kp-figure-stage is-svg-diagram" data-zoom-diag="${hwFig.id}" title="点击全屏放大查看">${hwFig.svg}</div>
+              <div class="kp-figure-caption"><strong>📖 看图抓重点：</strong>${hwFig.caption}</div>
+            </div>
+          ` : ''}
+
+          <!-- 4 大必做任务分步详解 -->
+          <div class="step-list" style="margin-top:14px;">
+            ${hw.fourParts.map(pt => `
+              <div class="step-item">
+                <div class="step-head">${pt.title}</div>
+                <div class="step-plain">${pt.plain}</div>
+                <div class="formula-math-box" style="margin:6px 0 0;padding:10px 14px;">${renderMath(pt.math, true)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
     `;
   }
 
@@ -899,6 +1122,8 @@
           <div id="calcWidgetBody" style="margin-top:14px;">${renderCalcToolBody()}</div>
         </div>
 
+        ${renderCh5CalculationDeepDive('calc')}
+
         <h3 style="margin:26px 0 12px;font-size:16.5px;">A. 全课程计算公式速查表（共 ${(calc.formulas || []).length} 组，含符号物理意义与单位）</h3>
         ${(calc.formulas || []).map((f, idx) => `
           <div class="formula-card" id="${f.id}">
@@ -1044,13 +1269,14 @@
       return `
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
           <span style="font-size:12px;color:var(--text-muted);">一键载入课件数据：</span>
-          <button type="button" class="chip" data-var-preset="1, 3, 5, 4, 2, 6, 8">7点原例 (1,3,5,4,2,6,8)</button>
-          <button type="button" class="chip" data-var-preset="2, 4, 3, 7, 1, 6, 4, 9, 6, 7, 3, 8, 1, 6, 2, 3">16点课后大作业</button>
+          <button type="button" class="chip" data-var-preset="2, 4, 3, 7, 1, 6, 4, 9, 6, 7, 3, 8, 1, 6, 2, 3">🔥 16点课后大作业</button>
+          <button type="button" class="chip" data-var-preset="1, 3, 5, 4, 2, 6, 8">7点相依原例 (1,3,5,4,2,6,8)</button>
+          <button type="button" class="chip" data-var-preset="2, 4, 3, 7, 1, 6, 4">7点平差原例 (2,4,3,7,1,6,4)</button>
           <button type="button" class="chip" data-var-preset="9, 3, 15, 5, 11, 1, 13, 7">乙组锯齿厚度 (J=2.33)</button>
         </div>
         <label class="field-label" for="calcVarInput">输入等距采样序列（英文逗号或空格分隔，至少 4 个数）：</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="calcVarInput" class="field-input" value="1, 3, 5, 4, 2, 6, 8" />
+          <input type="text" id="calcVarInput" class="field-input" value="2, 4, 3, 7, 1, 6, 4, 9, 6, 7, 3, 8, 1, 6, 2, 3" />
           <button type="button" class="icon-btn primary" id="runVarCalcBtn" style="height:auto;padding:0 18px;">实时计算</button>
         </div>
         <div class="calc-result" id="calcVarOut" style="margin-top:12px;"></div>
@@ -1112,6 +1338,8 @@
       return Math.round(val * 100) / 100;
     });
     const s1 = smooth3(arr), s2 = smooth3(s1);
+    const meanC2 = Math.round((s2.reduce((a, b) => a + b, 0) / n) * 100) / 100;
+    const ssC2 = s2.reduce((a, b) => a + (b - meanC2) ** 2, 0);
 
     const d1 = [];
     for (let i = 0; i < n - 1; i++) d1.push(arr[i + 1] - arr[i]);
@@ -1135,25 +1363,50 @@
     const m1 = countMono(arr), m2 = countMono(s2);
     const C1 = m1 / (n - 2), C2 = m2 / (n - 2);
     const grade = classifyDependence(C1, C2);
+    const tGrade = tIdx <= 0.25 ? '规则变化' : tIdx <= 0.5 ? '明显方向性变化' : tIdx <= 0.75 ? '不明显方向性变化' : '不规则变化';
 
     out.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:8px;">
-        <div><strong>均值 x̄：</strong><span class="mono">${mean.toFixed(2)}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:8px;margin-bottom:8px;">
+        <div><strong>均值 C̄ / C̄₂：</strong><span class="mono">${mean.toFixed(2)} / ${meanC2.toFixed(2)}</span></div>
+        <div><strong>Σ(Cᵢ-C̄)² / Σ(C₂ᵢ-C̄₂)²：</strong><span class="mono">${ss.toFixed(2)} / ${ssC2.toFixed(2)}</span></div>
         <div><strong>均方差 σ(n-1)：</strong><span class="mono">${sd.toFixed(2)}</span></div>
         <div><strong>变化系数 V：</strong><span class="mono">${V.toFixed(2)}%</span></div>
-        <div><strong>变化性指数 t：</strong><span class="mono">${turns}/${n - 2} = ${tIdx.toFixed(2)}</span></div>
-        <div><strong>二级差均 Δ''cp：</strong><span class="mono">${d2cp.toFixed(2)}</span></div>
-        <div><strong>变化指标 J：</strong><span class="mono">${J.toFixed(2)}</span></div>
+        <div><strong>变化性指数 t：</strong><span class="mono">${turns}/${n - 2} = ${tIdx.toFixed(2)}</span> (${tGrade})</div>
+        <div><strong>二级差均 Δ''cp / J：</strong><span class="mono">${d2cp.toFixed(2)} / ${J.toFixed(2)}</span></div>
       </div>
       <div style="font-size:13px;line-height:1.8;">
-        <div><strong>一次平差：</strong><span class="mono">${s1.map(x => x.toFixed(2)).join(', ')}</span></div>
-        <div><strong>二次平差：</strong><span class="mono">${s2.map(x => x.toFixed(2)).join(', ')}</span></div>
-        <div style="margin-top:4px;">
-          <strong>局部相依 C1 = ${m1}/${n - 2} = ${C1.toFixed(2)}</strong> ｜
-          <strong>总体相依 C2 = ${m2}/${n - 2} = ${C2.toFixed(2)}</strong> →
-          <span class="pill pill-green" style="margin-left:4px;">表 5-4 评定：${grade}</span>
+        <div><strong>一次平差 C₁：</strong><span class="mono">${s1.map(x => x.toFixed(2)).join(', ')}</span></div>
+        <div><strong>二次平差 C₂：</strong><span class="mono">${s2.map(x => x.toFixed(2)).join(', ')}</span></div>
+        <div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <span><strong>局部相依 C₁ = ${m1}/${n - 2} = ${C1.toFixed(2)}</strong> ｜ <strong>总体相依 C₂ = ${m2}/${n - 2} = ${C2.toFixed(2)}</strong></span>
+          <span class="pill pill-green">表 5-4 评定：${grade}</span>
+          <span class="pill pill-blue">验算 C₁ + t = ${(C1 + tIdx).toFixed(2)}</span>
         </div>
       </div>
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent-text);">📋 展开逐行「表 2」平差与离差平方明细表（共 ${n} 行）</summary>
+        <div class="hw-table-wrap" style="margin-top:8px;">
+          <table class="hw-table hw-table-compact">
+            <thead>
+              <tr><th>编号</th><th>C</th><th>平差样号</th><th>C₁</th><th>C₂</th><th>(Cᵢ-C̄)²</th><th>(C₂ᵢ-C̄₂)²</th></tr>
+            </thead>
+            <tbody>
+              ${arr.map((val, i) => {
+                const win = i === 0 ? '1,1,2' : i === n - 1 ? `${n - 1},${n},${n}` : `${i},${i + 1},${i + 2}`;
+                return `<tr>
+                  <td class="mono" style="text-align:center;">${i + 1}</td>
+                  <td class="mono" style="text-align:center;">${val}</td>
+                  <td class="mono" style="text-align:center;">${win}</td>
+                  <td class="mono" style="text-align:center;">${s1[i].toFixed(2)}</td>
+                  <td class="mono" style="text-align:center;font-weight:700;">${s2[i].toFixed(2)}</td>
+                  <td class="mono" style="text-align:center;">${((val - mean) ** 2).toFixed(2)}</td>
+                  <td class="mono" style="text-align:center;">${((s2[i] - meanC2) ** 2).toFixed(2)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </details>
     `;
   }
 
@@ -1527,8 +1780,8 @@
     if (searchIndex) return searchIndex;
     const list = [];
     HIGHLIGHTS.forEach(h => list.push({
-      type: chapterLabel(h.chapter), pill: 'pill-red', route: 'chapter', chapter: h.chapter, targetId: h.id,
-      title: h.title, snippet: h.plain, text: `${h.title} ${h.original} ${h.plain} ${h.analogy} ${h.source}`.toLowerCase()
+      type: h.tocMark ? `★ ${chapterLabel(h.chapter)}` : chapterLabel(h.chapter), pill: 'pill-red', route: 'chapter', chapter: h.chapter, targetId: h.id,
+      title: h.title, snippet: h.plain, text: `${h.title} ${h.tocMark || ''} ${h.original} ${h.plain} ${h.analogy} ${h.source}`.toLowerCase()
     }));
     DICTIONARY.forEach(d => list.push({
       type: '易混术语', pill: 'pill-blue', route: 'chapter', chapter: d.chapter, targetId: d.id, openTermId: d.id,
@@ -1640,6 +1893,7 @@
       const mock = btn.getAttribute('data-mock');
       if (route) {
         state.chOnlyStar3 = false;
+        state.chOnlyTocStar = false;
         state.chOnlyTodo = false;
         navigateTo(route, {
           chapter: chapter || undefined,
@@ -1675,6 +1929,7 @@
       if (!m) return;
       closeSearchModal();
       state.chOnlyStar3 = false;
+      state.chOnlyTocStar = false;
       state.chOnlyTodo = false;
       state.examTypeChapter = 'all';
       if (m.openTermId) state.openTerms[m.openTermId] = true;
@@ -1716,14 +1971,26 @@
       const openCh = target.closest('[data-open-chapter]');
       if (openCh) {
         state.chOnlyStar3 = false;
+        state.chOnlyTocStar = false;
         state.chOnlyTodo = false;
         navigateTo('chapter', { chapter: openCh.getAttribute('data-open-chapter') });
+        return;
+      }
+
+      // 直达第5章计算专题
+      if (target.closest('[data-jump-ch5-calc]')) {
+        state.chOnlyStar3 = false;
+        state.chOnlyTocStar = false;
+        state.chOnlyTodo = false;
+        navigateTo('chapter', { chapter: 'ch5', targetId: 'ch5-calc-mastery' });
         return;
       }
 
       // 通用跳转
       const jumpRoute = target.closest('[data-jump-route]');
       if (jumpRoute) {
+        const loadHw16 = jumpRoute.getAttribute('data-load-hw16');
+        if (loadHw16) state.calcToolTab = 'var';
         navigateTo(jumpRoute.getAttribute('data-jump-route'), {
           subtab: jumpRoute.getAttribute('data-jump-subtab') || undefined,
           etChapter: jumpRoute.getAttribute('data-jump-et-ch') || undefined,
@@ -1746,9 +2013,14 @@
       }
 
       // 章节筛选与内联术语展开
+      if (target.closest('#toggleChTocStar')) { state.chOnlyTocStar = !state.chOnlyTocStar; renderCurrentView(); return; }
       if (target.closest('#toggleChStar3')) { state.chOnlyStar3 = !state.chOnlyStar3; renderCurrentView(); return; }
       if (target.closest('#toggleChTodo')) { state.chOnlyTodo = !state.chOnlyTodo; renderCurrentView(); return; }
       if (target.closest('#toggleExpandAllTerms')) { state.expandAllTerms = !state.expandAllTerms; renderCurrentView(); return; }
+
+      // 第5章必查分级表切换
+      const ch5Tbl = target.closest('[data-ch5-tbl]');
+      if (ch5Tbl) { state.ch5TableTab = ch5Tbl.getAttribute('data-ch5-tbl'); renderCurrentView(); return; }
 
       const termToggle = target.closest('[data-term-toggle]');
       if (termToggle) {
@@ -1806,6 +2078,11 @@
       if (preset) {
         const inp = document.getElementById('calcVarInput');
         if (inp) { inp.value = preset.getAttribute('data-var-preset'); computeVarTool(); }
+        const scrollId = preset.getAttribute('data-scroll-to');
+        if (scrollId) {
+          const el = document.getElementById(scrollId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         return;
       }
       if (target.closest('#runVarCalcBtn')) { computeVarTool(); return; }

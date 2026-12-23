@@ -354,12 +354,12 @@ window.DIAGRAMS_DATA = [
       <circle cx="646" cy="170" r="6.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
       <text x="550" y="168" font-size="10.8" fill="#64748B">③a 干流(无)</text>
       <circle cx="688" cy="186" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="698" y="206" font-size="11" font-weight="700" fill="#1E293B">③b 东支(有)</text>
+      <text x="702" y="212" font-size="11" font-weight="700" fill="#1E293B">③b 东支(有)</text>
 
       <circle cx="766" cy="180" r="6.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-      <text x="776" y="202" font-size="10.5" fill="#64748B">④a 南岔(无)</text>
+      <text x="780" y="205" font-size="10.5" fill="#64748B">④a 南岔(无)</text>
       <circle cx="758" cy="152" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="670" y="138" font-size="11" font-weight="700" fill="#DC2626">④b 强异常</text>
+      <text x="664" y="134" font-size="11" font-weight="700" fill="#DC2626">④b 强异常</text>
 
       <circle cx="802" cy="126" r="6.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
       <text x="812" y="142" font-size="11" font-weight="700" fill="#64748B">⑤ 突然消失!</text>
@@ -792,6 +792,129 @@ window.DIAGRAMS_DATA = [
       <rect x="624" y="276" width="200" height="40" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
       <text x="724" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-amber)">查表 5-4 综合评定：</text>
       <text x="724" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Ⅱ类 · 较规则变化</text>
+    </svg>`
+  },
+
+  // ========================================================================
+  // 第 5 章 · 图 5-4：第5章课后经典大作业（16点河北金矿自然分布曲线 + 二次平差趋势曲线）
+  // ========================================================================
+  {
+    id: 'fig-ch5-hw16',
+    chapter: 'ch5',
+    highlightId: 'hl-5-4',
+    kind: 'svg',
+    title: '图 5-3（作业精解）· 第5章课后大作业：河北某金矿 16 点自然分布曲线（空心圆+实线）与二次平差曲线（实心圆+虚线）',
+    source: '第5章 3.pdf · P36-41（严格按老师绘图规范精确坐标绘制）',
+    caption: '严格对照老师 P40 绘图步骤：① 横轴采样位置间距 5 m（0~75 m，16 点），纵轴金品位 (g/t)；② 原始品位用【空心圆 + 实线】，14 个中间点步步折返（t = 14/14 = 1.00，Cj = 0/14 = 0，局部完全不相依）；③ 二次平差品位 C2 用【实心圆 + 虚线】，滤除局部随机锯齿后呈现清晰“中间高(6.66)、两端低(2.78/3.00)”拱形趋势（仅点4、5、8为拐点，11点单调过渡，Cz = 11/14 ≈ 0.79，总体基本相依）→ 表5-4定为【Ⅲ类 明显方向性变化】！',
+    svg: `<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
+      <rect width="920" height="400" fill="var(--svg-bg)" rx="8"/>
+      <rect x="56" y="42" width="598" height="272" rx="6" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="56" y="26" font-size="13" font-weight="700" fill="var(--svg-text)">河北某金矿沿脉坑道 16 点金品位（间距 5 m）：自然分布曲线 vs 二次平差趋势曲线</text>
+
+      <!-- 横向网格线 (品位 0 ~ 10 g/t，每格 1 g/t = 27px, y=314 - g*27) -->
+      <g stroke="var(--svg-stroke)" stroke-width="0.7" stroke-dasharray="3 3">
+        <line x1="56" y1="287" x2="654" y2="287"/><line x1="56" y1="260" x2="654" y2="260"/>
+        <line x1="56" y1="233" x2="654" y2="233"/><line x1="56" y1="206" x2="654" y2="206"/>
+        <line x1="56" y1="179" x2="654" y2="179"/><line x1="56" y1="152" x2="654" y2="152"/>
+        <line x1="56" y1="125" x2="654" y2="125"/><line x1="56" y1="98" x2="654" y2="98"/>
+        <line x1="56" y1="71" x2="654" y2="71"/>
+      </g>
+
+      <!-- 均值水平参考线 C̄ = C̄2 = 4.50 g/t (y = 192.5) -->
+      <line x1="56" y1="192.5" x2="654" y2="192.5" stroke="var(--svg-green)" stroke-width="1.3" stroke-dasharray="6 4"/>
+      <rect x="556" y="172" width="92" height="17" rx="4" fill="var(--svg-green-soft)"/>
+      <text x="602" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-green)">均值 C̄ = 4.50</text>
+
+      <!-- 纵轴刻度 -->
+      <g font-size="10.5" font-family="var(--font-mono)" fill="var(--svg-muted)" text-anchor="end">
+        <text x="49" y="318">0</text><text x="49" y="291">1</text><text x="49" y="264">2</text>
+        <text x="49" y="237">3</text><text x="49" y="210">4</text><text x="49" y="183">5</text>
+        <text x="49" y="156">6</text><text x="49" y="129">7</text><text x="49" y="102">8</text>
+        <text x="49" y="75">9</text><text x="49" y="48">10</text>
+      </g>
+      <text x="18" y="178" font-size="11.5" font-weight="600" fill="var(--svg-muted)" transform="rotate(-90 18 178)" text-anchor="middle">金品位 (g/t, ×10⁻⁶)</text>
+
+      <!-- 横轴刻度（点号 1..16 及距离 0..75m） -->
+      <g font-size="10" font-family="var(--font-mono)" fill="var(--svg-text)" text-anchor="middle">
+        <text x="76" y="332">1</text><text x="113" y="332">2</text><text x="150" y="332">3</text><text x="187" y="332">4</text>
+        <text x="224" y="332">5</text><text x="261" y="332">6</text><text x="298" y="332">7</text><text x="335" y="332" font-weight="700" fill="var(--svg-red)">8</text>
+        <text x="372" y="332">9</text><text x="409" y="332">10</text><text x="446" y="332">11</text><text x="483" y="332">12</text>
+        <text x="520" y="332">13</text><text x="557" y="332">14</text><text x="594" y="332">15</text><text x="631" y="332">16</text>
+      </g>
+      <g font-size="9" font-family="var(--font-mono)" fill="var(--svg-muted)" text-anchor="middle">
+        <text x="76" y="347">0m</text><text x="150" y="347">10m</text><text x="224" y="347">20m</text>
+        <text x="298" y="347">30m</text><text x="372" y="347">40m</text><text x="446" y="347">50m</text>
+        <text x="520" y="347">60m</text><text x="594" y="347">70m</text><text x="631" y="347">75m</text>
+      </g>
+      <text x="355" y="372" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-muted)">样品编号 &amp; 沿脉坑道采样位置（间距 5 m，共 16 样，n - 2 = 14 个中间点）</text>
+
+      <!-- 原始自然分布曲线（实线） -->
+      <polyline points="76,260 113,206 150,233 187,125 224,287 261,152 298,206 335,71 372,152 409,125 446,233 483,98 520,287 557,152 594,260 631,233"
+        fill="none" stroke="var(--svg-blue)" stroke-width="2"/>
+
+      <!-- 二次平差趋势曲线 C2（虚线） -->
+      <polyline points="76,238.9 113,220.8 150,211.9 187,196.8 224,206.0 261,182.0 298,167.1 335,134.2 372,143.1 409,146.1 446,176.0 483,179.0 520,206.0 557,209.0 594,230.0 631,233.0"
+        fill="none" stroke="var(--svg-red)" stroke-width="2.6" stroke-dasharray="8 4"/>
+
+      <!-- 原始自然分布点：严格空心圆 -->
+      <g fill="var(--svg-surface)" stroke="var(--svg-blue)" stroke-width="2">
+        <circle cx="76" cy="260" r="4.3"/><circle cx="113" cy="206" r="4.3"/><circle cx="150" cy="233" r="4.3"/><circle cx="187" cy="125" r="4.3"/>
+        <circle cx="224" cy="287" r="4.3"/><circle cx="261" cy="152" r="4.3"/><circle cx="298" cy="206" r="4.3"/><circle cx="335" cy="71" r="4.8"/>
+        <circle cx="372" cy="152" r="4.3"/><circle cx="409" cy="125" r="4.3"/><circle cx="446" cy="233" r="4.3"/><circle cx="483" cy="98" r="4.3"/>
+        <circle cx="520" cy="287" r="4.3"/><circle cx="557" cy="152" r="4.3"/><circle cx="594" cy="260" r="4.3"/><circle cx="631" cy="233" r="4.3"/>
+      </g>
+
+      <!-- 二次平差点 C2：严格实心圆（拐点4、5、8加淡金外环突出） -->
+      <g fill="var(--svg-red)">
+        <circle cx="76" cy="238.9" r="3.8"/><circle cx="113" cy="220.8" r="3.8"/><circle cx="150" cy="211.9" r="3.8"/>
+        <circle cx="187" cy="196.8" r="5" fill="var(--svg-amber)" stroke="var(--svg-red)" stroke-width="1.5"/>
+        <circle cx="224" cy="206.0" r="5" fill="var(--svg-amber)" stroke="var(--svg-red)" stroke-width="1.5"/>
+        <circle cx="261" cy="182.0" r="3.8"/><circle cx="298" cy="167.1" r="3.8"/>
+        <circle cx="335" cy="134.2" r="5.5" fill="var(--svg-amber)" stroke="var(--svg-red)" stroke-width="1.8"/>
+        <circle cx="372" cy="143.1" r="3.8"/><circle cx="409" cy="146.1" r="3.8"/><circle cx="446" cy="176.0" r="3.8"/>
+        <circle cx="483" cy="179.0" r="3.8"/><circle cx="520" cy="206.0" r="3.8"/><circle cx="557" cy="209.0" r="3.8"/>
+        <circle cx="594" cy="230.0" r="3.8"/><circle cx="631" cy="233.0" r="3.8"/>
+      </g>
+
+      <!-- 关键峰谷标注（带浅色底板，零线条遮挡） -->
+      <rect x="291" y="48" width="88" height="16" rx="4" fill="var(--svg-surface)" opacity="0.92"/>
+      <text x="335" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-blue)">点8 原始峰值=9</text>
+      <rect x="280" y="109" width="110" height="17" rx="4" fill="var(--svg-surface)" opacity="0.94" stroke="var(--svg-red-soft)"/>
+      <text x="335" y="121" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-red)">C2主峰 6.66 (拐点)</text>
+      <rect x="163" y="216" width="76" height="16" rx="4" fill="var(--svg-surface)" opacity="0.94" stroke="var(--svg-amber-soft)"/>
+      <text x="201" y="228" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">点4,5 小拐点</text>
+
+      <!-- 右侧规范结论面板 -->
+      <rect x="668" y="42" width="234" height="316" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="684" y="66" font-size="12.5" font-weight="700" fill="var(--svg-text)">作业绘图规范 &amp; 结论核对</text>
+
+      <line x1="684" y1="88" x2="716" y2="88" stroke="var(--svg-blue)" stroke-width="2"/>
+      <circle cx="700" cy="88" r="4" fill="var(--svg-surface)" stroke="var(--svg-blue)" stroke-width="2"/>
+      <text x="724" y="92" font-size="11" fill="var(--svg-text)">原始自然分布（空心圆+实线）</text>
+
+      <line x1="684" y1="112" x2="716" y2="112" stroke="var(--svg-red)" stroke-width="2.4" stroke-dasharray="6 3"/>
+      <circle cx="700" cy="112" r="4" fill="var(--svg-red)"/>
+      <text x="724" y="116" font-size="11" font-weight="700" fill="var(--svg-red)">二次平差 C2（实心圆+虚线）</text>
+
+      <circle cx="700" cy="134" r="4.5" fill="var(--svg-amber)" stroke="var(--svg-red)" stroke-width="1.3"/>
+      <text x="724" y="138" font-size="10.5" fill="var(--svg-muted)">C2 拐点（点4、5、8，共3个）</text>
+
+      <line x1="684" y1="150" x2="886" y2="150" stroke="var(--svg-stroke)"/>
+
+      <rect x="682" y="160" width="206" height="46" rx="7" fill="var(--svg-red-soft)" stroke="var(--svg-red)"/>
+      <text x="692" y="178" font-size="11.2" font-weight="700" fill="var(--svg-red)">变化性指数：t = 14/14 = 1.00</text>
+      <text x="692" y="196" font-size="10.2" fill="var(--svg-text)">表5-2：不规则变化（步步折返）</text>
+
+      <rect x="682" y="214" width="206" height="46" rx="7" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)"/>
+      <text x="692" y="232" font-size="11.2" font-weight="700" fill="var(--svg-blue)">相依：Cj=0/14=0 · Cz=11/14≈0.79</text>
+      <text x="692" y="250" font-size="10.2" fill="var(--svg-text)">局部完全不相依 · 总体基本相依</text>
+
+      <rect x="682" y="268" width="206" height="46" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <text x="785" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-amber)">查表 5-4 综合评定：</text>
+      <text x="785" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Ⅲ类 · 明显方向性变化</text>
+
+      <text x="785" y="336" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-green)">验算铁律：Cj + t = 0 + 1.00 = 1 ✔</text>
+      <text x="785" y="351" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">Σ(Ci-C̄)²=96.00 → Σ(C2i-C̄2)²=22.29</text>
     </svg>`
   },
 

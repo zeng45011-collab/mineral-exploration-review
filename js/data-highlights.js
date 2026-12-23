@@ -5,13 +5,13 @@
    ========================================================================== */
 
 window.COURSE_CHAPTERS = [
-  { id: 'ch1', num: '第1章', title: '绪论', files: ['第1章 1.pdf (29p)', '第1章 2.pdf (60p)', '第1章 3a.pdf (26p)', '第1章 3b.pdf (43p)'], pages: 158, tag: '高分大题区' },
-  { id: 'ch2', num: '第2章', title: '矿床类型', files: ['第2章 1a.pdf (42p)', '第2章 1b.pdf (48p)'], pages: 90, tag: '勘查类型重难点' },
-  { id: 'ch3', num: '第3章', title: '矿产勘查技术方法', files: ['第3章 1.pdf (68p)', '第3章 2.pdf (54p)', '第3章 3.pdf (69p)'], pages: 191, tag: '选择简答密集区' },
-  { id: 'ch4', num: '第4章', title: '矿产预测理论与方法', files: ['第4章 1.pdf (35p)', '第4章 2新.pdf (109p)', '第4章 3.pdf (28p)'], pages: 172, tag: '理论与论述核心' },
-  { id: 'ch5', num: '第5章', title: '矿体地质研究', files: ['第5章 1.pdf (36p)', '第5章 2.pdf (40p)', '第5章 3.pdf (42p)'], pages: 118, tag: '计算题主战场' },
-  { id: 'ch6', num: '第6章', title: '勘查工程系统', files: ['第6章 1.pdf (67p)', '第6章 2.pdf (63p)', '第6章 3.pdf (51p)'], pages: 181, tag: '工程部署与计算' },
-  { id: 'ch7', num: '第7章', title: '矿产质量研究和取样', files: ['第7章 1.pdf (71p)', '第7章 2.pdf (86p)'], pages: 157, tag: '采样加工必考点' }
+  { id: 'ch1', num: '第1章', title: '绪论', files: ['第1章 1.pdf (29p)', '第1章 2.pdf (60p)', '第1章 3a.pdf (26p)', '第1章 3b.pdf (43p)'], pages: 158, tag: '高分大题区', tocPriority: ['1.3 基本原则及勘查阶段划分 ★', '1.4 矿产资源/储量分类 ★', '课后作业 1'] },
+  { id: 'ch2', num: '第2章', title: '矿床类型', files: ['第2章 1a.pdf (42p)', '第2章 1b.pdf (48p)'], pages: 90, tag: '勘查类型重难点', tocPriority: ['★ 2.3 矿床勘查类型（小结标重难点）'] },
+  { id: 'ch3', num: '第3章', title: '矿产勘查技术方法', files: ['第3章 1.pdf (68p)', '第3章 2.pdf (54p)', '第3章 3.pdf (69p)'], pages: 191, tag: '选择简答密集区', tocPriority: ['3.2 勘查技术方法的种类与作用 ★'] },
+  { id: 'ch4', num: '第4章', title: '矿产预测理论与方法', files: ['第4章 1.pdf (35p)', '第4章 2新.pdf (109p)', '第4章 3.pdf (28p)'], pages: 172, tag: '理论与论述核心', tocPriority: ['4.3 预测层次划分与任务要求（课后作业 2）'] },
+  { id: 'ch5', num: '第5章', title: '矿体地质研究', files: ['第5章 1.pdf (36p)', '第5章 2.pdf (40p)', '第5章 3.pdf (42p)'], pages: 118, tag: '计算题主战场', tocPriority: ['5.3 矿体变化性的数字表征方法 ★（8小节全标※ + 16点大作业）'] },
+  { id: 'ch6', num: '第6章', title: '勘查工程系统', files: ['第6章 1.pdf (67p)', '第6章 2.pdf (63p)', '第6章 3.pdf (51p)'], pages: 181, tag: '工程部署与计算', tocPriority: ['6.2 勘查工程总体布置 [重]', '6.4 勘查工程的设计与施工 [难]'] },
+  { id: 'ch7', num: '第7章', title: '矿产质量研究和取样', files: ['第7章 1.pdf (71p)', '第7章 2.pdf (86p)'], pages: 157, tag: '采样加工必考点', tocPriority: ['7.2 矿产取样 [重]（小结连续5页标重点）'] }
 ];
 
 window.HIGHLIGHTS_DATA = [
@@ -55,6 +55,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-1-4',
     chapter: 'ch1',
+    tocMark: '目录红星 ★ · 1.3',
     title: '矿产勘查五大基本原则',
     source: '第1章 2.pdf · P47-51',
     colorTag: 'red',
@@ -67,6 +68,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-1-5',
     chapter: 'ch1',
+    tocMark: '目录红星 ★ · 1.3 + 课后作业1',
     title: '勘查三阶段划分与各阶段核心任务（GB/T 17766-2020）',
     source: '第1章 2.pdf · P54-59（课后大作业）',
     colorTag: 'red',
@@ -79,18 +81,20 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-1-6',
     chapter: 'ch1',
-    title: '旧标准（GB/T 17766-1999）三维分类与三位数编码含义',
-    source: '第1章 3a.pdf · P11-26 / 第1章 3b.pdf · P1-16',
+    tocMark: '目录红星 ★ · 1.4',
+    title: '我国以往表内/表外储量与 1999 旧标准三维分类编码含义',
+    source: '第1章 3a.pdf · P8-26 / 第1章 3b.pdf · P1-16',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1999旧标准依据<span class="hl-red">地质可靠程度</span>（探明/控制/推断/预测，对应勘探/详查/普查/预查）、<span class="hl-red">可行性评价</span>（概略/预可研/可研）和<span class="hl-red">经济意义</span>（经济/边际经济/次边际经济/内蕴经济/经济意义未定）构成三维框架，共3大类16种类型（储量3种、基础储量6种、资源量7种）。<br>三位数编码如(111)：<span class="hl-red">第1位=经济意义</span>（1经济、2M边际、2S次边际、3内蕴），<span class="hl-red">第2位=可行性评价</span>（1可研、2预可研、3概略），<span class="hl-red">第3位=地质可靠程度</span>（1探明、2控制、3推断、4预测）；后缀 <span class="hl-blue">b</span> 表示<span class="hl-red">未扣除</span>设计采矿损失的基础储量。',
+    original: '① <span class="hl-blue">以往表内/表外分类</span>：按当时技术经济条件分为<span class="hl-red">能利用（表内）储量</span>（符合当前生产技术经济条件）与<span class="hl-red">暂不能利用（表外）储量</span>（因有益组分低、有害组分高难处理、矿体过薄、开采/水文条件极复杂、或选冶技术尚未解决而暂不能利用但将来可能利用）。<br>② <span class="hl-red">1999旧标准</span>依据<span class="hl-red">地质可靠程度</span>（探明/控制/推断/预测，对应勘探/详查/普查/预查）、<span class="hl-red">可行性评价</span>（概略/预可研/可研）和<span class="hl-red">经济意义</span>（经济/边际经济/次边际经济/内蕴经济/经济意义未定）构成三维框架，共3大类16种类型（储量3种、基础储量6种、资源量7种）。<br>三位数编码如(111)：<span class="hl-red">第1位=经济意义</span>（1经济、2M边际、2S次边际、3内蕴），<span class="hl-red">第2位=可行性评价</span>（1可研、2预可研、3概略），<span class="hl-red">第3位=地质可靠程度</span>（1探明、2控制、3推断、4预测）；后缀 <span class="hl-blue">b</span> 表示<span class="hl-red">未扣除</span>设计采矿损失的基础储量。',
     plain: '旧编码就是“三位身份证号”：第一位看赚不赚钱，第二位看算账算到哪一步，第三位看地质摸得清不清；数字越小越靠谱，带 b 就是“毛重还没扣损耗”。',
     analogy: '就像买房评估代码：111=地段赚钱(1)+精算过首付月供(1)+实地量过套内面积(1)，且已扣除公摊（实际套内）；111b 则是还没扣公摊的建筑面积。'
   },
   {
     id: 'hl-1-7',
     chapter: 'ch1',
+    tocMark: '目录红星 ★ · 1.4 + 课后作业1',
     title: '现行标准（GB/T 17766-2020）资源量/储量分类及新旧转换',
     source: '第1章 3b.pdf · P17-26（课后大作业）',
     colorTag: 'red',
@@ -129,18 +133,19 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-2-2',
     chapter: 'ch2',
-    title: '矿床工业类型的概念与主要矿种代表实例（应用）',
+    title: '矿产工业分类全貌与主要矿种工业类型实例（应用）',
     source: '第2章 1a.pdf · P14-42',
     colorTag: 'blue',
     colorLabel: '老师标蓝重点',
     importance: 2,
-    original: '<span class="hl-red">矿床工业类型</span>是在成因类型基础上，从<span class="hl-blue">工业利用</span>角度划分的、作为某种矿产主要来源和主要找矿对象的类型，一般按<span class="hl-red">矿种</span>研究。<br>高频标蓝工业类型及典型实例：①<span class="hl-blue">铁矿</span>：受变质铁硅建造（鞍山）、接触交代矽卡岩型（大冶）、陆相火山-侵入玢岩型（梅山）、岩浆晚期分异（攀枝花）；②<span class="hl-blue">铜矿</span>：斑岩型（德兴、玉龙）、矽卡岩型（铜官山、铜录山）；③<span class="hl-blue">金矿</span>：破碎带蚀变岩型（焦家式）、含金石英脉型（五龙、金厂峪）、矽卡岩型、微细浸染型（卡林型）；④<span class="hl-blue">铅锌矿</span>：碳酸盐岩型MVT（凡口）、SEDEX型（厂坝）、矽卡岩型（水口山）、海相火山岩VMS型（小铁山、锡铁山）；⑤<span class="hl-blue">钼矿</span>：斑岩型（金堆城）、矽卡岩型（杨家杖子、柿竹园）。',
+    original: '<span class="hl-red">矿床工业类型</span>是在成因类型基础上，从<span class="hl-blue">工业利用</span>角度划分的、作为某种矿产主要来源和主要找矿对象的类型，一般按<span class="hl-red">矿种</span>研究。<br>• <span class="hl-blue">矿产工业分类</span>：能源矿产（煤/油/气/油页岩/铀）、黑色金属（铁/锰/铬/钒钛）、有色金属（铜/铅/锌/钨/锡/钼/钴/铋）、稀有金属（铍/锂/铌/钽/锆/稀土等）、贵金属（金/银/铂族）、<span class="hl-blue">冶金辅助原料</span>（熔剂灰岩/白云岩/耐火黏土等）、<span class="hl-blue">化工原料</span>（硫铁矿/磷/钾盐等）、<span class="hl-blue">建材及其他</span>（石膏/石墨/高岭土等）、<span class="hl-blue">特种非金属</span>（金刚石/光学萤石/压电水晶等）、<span class="hl-blue">水气矿产</span>。<br>• 高频标蓝工业类型实例：①<span class="hl-blue">铁矿</span>：受变质铁硅建造（鞍山）、接触交代矽卡岩型（大冶）、陆相火山-侵入玢岩型（梅山）、岩浆晚期分异（攀枝花）；②<span class="hl-blue">铜矿</span>：斑岩型（德兴、玉龙）、矽卡岩型（铜官山、铜录山）；③<span class="hl-blue">金矿</span>：破碎带蚀变岩型（焦家式）、含金石英脉型（五龙、金厂峪）、矽卡岩型、微细浸染型（卡林型）；④<span class="hl-blue">铅锌矿</span>：碳酸盐岩型MVT（凡口）、SEDEX型（厂坝）、矽卡岩型（水口山）、海相火山岩VMS型（小铁山、锡铁山）；⑤<span class="hl-blue">钼矿</span>：斑岩型（金堆城）、矽卡岩型（杨家杖子、柿竹园）。',
     plain: '成因类型偏重“矿怎么长成的”（理论），工业类型偏重“哪种矿最值钱、最值得国家砸钱找”（应用）。重点背下每种金属最核心的1~2个王牌工业类型与矿区名！',
     analogy: '就像植物学按科属分类（成因类型），而农业直接按“主粮作物：水稻、小麦、玉米”（工业类型）来抓重点生产。'
   },
   {
     id: 'hl-2-3',
     chapter: 'ch2',
+    tocMark: '目录红星 ★ · 2.3 重难点',
     title: '矿床勘查类型的概念、目的与五大划分依据（本章重难点）',
     source: '第2章 1b.pdf · P2, P8, P47',
     colorTag: 'red',
@@ -153,6 +158,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-2-4',
     chapter: 'ch2',
+    tocMark: '目录红星 ★ · 2.3 重难点',
     title: '矿床勘查类型的五条确定原则',
     source: '第2章 1b.pdf · P9-11, P45',
     colorTag: 'red',
@@ -165,6 +171,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-2-5',
     chapter: 'ch2',
+    tocMark: '目录红星 ★ · 2.3 重难点',
     title: '铜铅锌银镍钼“类型系数”权重分配与Ⅰ/Ⅱ/Ⅲ类判别标准',
     source: '第2章 1b.pdf · P21-29（DZ/T 0214-2020）',
     colorTag: 'red',
@@ -177,6 +184,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-2-6',
     chapter: 'ch2',
+    tocMark: '目录红星 ★ · 2.3 重难点',
     title: '岩金与铁锰矿床的厚度/品位变化系数临界值对比',
     source: '第2章 1b.pdf · P12-16, P32-38',
     colorTag: 'blue',
@@ -191,6 +199,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-1',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '六大勘查技术方法与地质测量法四大特点及三类比例尺',
     source: '第3章 1.pdf · P9-22',
     colorTag: 'red',
@@ -203,6 +212,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-2',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '重砂矿物定义、机械分散晕 vs 分散流及分布三规律',
     source: '第3章 1.pdf · P24-36',
     colorTag: 'red',
@@ -215,6 +225,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-3',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '重砂取样三布置（水系/水域/测网）、灰砂与成果图四表示法',
     source: '第3章 1.pdf · P38-64',
     colorTag: 'blue',
@@ -227,6 +238,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-4',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '地球化学测量（化探）：原生晕 vs 次生晕与六类常规方法',
     source: '第3章 2.pdf · P4-24',
     colorTag: 'red',
@@ -239,6 +251,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-5',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '地球物理测量（物探）：目标物 vs 目的物、多解性与五大方法',
     source: '第3章 2.pdf · P35-50',
     colorTag: 'red',
@@ -251,6 +264,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-6',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '遥感地质测量特点与高光谱遥感核心优势',
     source: '第3章 3.pdf · P4-27',
     colorTag: 'blue',
@@ -263,6 +277,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-3-7',
     chapter: 'ch3',
+    tocMark: '目录红星 ★ · 3.2',
     title: '探矿工程法：十大坑探工程与两大钻探工程核心参数',
     source: '第3章 3.pdf · P28-46',
     colorTag: 'red',
@@ -280,7 +295,7 @@ window.HIGHLIGHTS_DATA = [
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '三大因素：①<span class="hl-red">勘查工作阶段</span>（普查：1:20万~1:5万填图+航物探+水系沉积物+重砂+少量槽井/普查钻；详查：1:2.5万~1:2000填图+高精度地物探/井中物探+岩土化探+系统钻探+槽井/少量坑探；勘探：1:1万~1:1000填图+高精度地物探+岩石化探+钻探与坑探，切不可超越阶段）；②<span class="hl-blue">地质条件与矿产特征</span>（不同矿种/类型地质-物探-化探场不同；同矿种不同类型也不同，如内生金矿用地质+化探+电法，外生砂金用地质+重砂）；③<span class="hl-blue">自然地理条件</span>（高山区/高寒山区重航物探+遥感+水系沉积物+重砂；林区加生物化探；大面积平原覆盖区靠遥感+物探+水化/气化+普查钻；干旱区配遥感+物探+气化+探矿工程）。',
+    original: '三大因素：①<span class="hl-red">勘查工作阶段</span>（普查：1:20万~1:5万填图+航物探+水系沉积物+重砂+少量槽井/普查钻；详查：1:2.5万~1:2000填图+高精度地物探/井中物探+岩土化探+系统钻探+槽井/少量坑探；勘探：1:1万~1:1000填图+高精度地物探+岩石化探+钻探与坑探，切不可超越阶段）；②<span class="hl-blue">地质条件与矿产特征</span>（不同矿种/类型地质-物探-化探场不同；同矿种不同类型也不同，如内生金矿用地质+化探+电法，外生砂金用地质+重砂；磁铁矿靠磁法，赤铁矿靠重力/电法）；③<span class="hl-blue">自然地理条件（七类代表分区）</span>：1.<span class="hl-blue">高山区</span>（切割强露头广→航物/航化/遥感/水系沉积物/重砂/地质）；2.<span class="hl-blue">高寒山区</span>（常年冰冻→航物/遥感/地质+水系/重砂/地物探）；3.<span class="hl-blue">林区</span>（森林厚覆露头极少→遥感/航物/航化/水系/<span class="hl-green">生物化探</span>/重砂+工程揭露）；4.<span class="hl-blue">大面积覆盖平原区</span>（第四系厚覆→遥感/物探/<span class="hl-green">水化与气化</span>/普查钻）；5.<span class="hl-blue">潮湿区</span>（多雨风化强→地质/水系/水化/土壤/磁重物探）；6.<span class="hl-blue">亚热带农作物区</span>（遥感+填图/物探/水系/水化/土壤）；7.<span class="hl-blue">干旱区</span>（干燥风沙厚覆→遥感+填图/航地物探/<span class="hl-green">气体化探</span>/探矿工程）。',
     plain: '选方法看三点：现在走到哪一步（阶段）、找什么矿和它的脾气（地质与矿产特征）、这地方好不好走有没有厚土盖着（自然地理）。',
     analogy: '就像出门挑交通工具：看走多远（阶段）、拉什么货（矿种特征）、路况是高原森林还是平原沙漠（自然地理）。'
   },
@@ -306,7 +321,7 @@ window.HIGHLIGHTS_DATA = [
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">相似类比理论</span>：“相似地质环境和成矿条件形成相似矿床”，用“将今论古、由已知到未知”，范围称<span class="hl-red">地质场/地质域</span>，类比四大内容：背景、条件、矿化信息、成矿规律。<br>2. <span class="hl-red">地质异常致矿理论（求异理论）</span>（赵鹏大）：地质异常是与周围背景存在明显差异的地质现象。<span class="hl-red">相似类比只能找同类型同规模或更小矿床，不能找新类型或超大型矿床</span>；大型/超大型矿床必伴随迥然不同的地质异常！按空间形态分为<span class="hl-blue">体型（成分定量，岩性/岩相/结构构造定性）、面型（结构面）、线型（交线→通道）、点型（交点→岩体/矿体定位）</span>；矿床形成往往与<span class="hl-red">综合地质异常</span>密切相关。<br>3. <span class="hl-red">地质条件组合控矿理论</span>：确切含义是“<span class="hl-red">构造-物质组合控矿理论</span>”，组合既指成矿条件组合，也指地物化遥信息组合。',
+    original: '1. <span class="hl-red">相似类比理论</span>：“相似地质环境和成矿条件形成相似矿床”，用“将今论古、由已知到未知”，范围称<span class="hl-red">地质场/地质域</span>，类比四大内容：背景、条件、矿化信息、成矿规律。<br>2. <span class="hl-red">地质异常致矿理论（求异理论）</span>（赵鹏大）：地质异常是与周围背景存在明显差异的地质现象。<span class="hl-red">相似类比只能找同类型同规模或更小矿床，不能找新类型或超大型矿床</span>；大型/超大型矿床必伴随迥然不同的地质异常！分类两体系：①按地质体/环境/作用分（沉积/岩浆/变质/构造/矿化等7类作用异常 + 古地貌/古水文/古气候3类环境异常）；②按空间形态分<span class="hl-blue">体型（成分/岩性/岩相/结构构造4类，仅成分异常有定量下限，其余多定性）、面型（结构面）、线型（交线→通道）、点型（交点→岩体/矿体定位）</span>；矿床形成往往与<span class="hl-red">综合地质异常</span>密切相关。<br>3. <span class="hl-red">地质条件组合控矿理论</span>：确切含义是“<span class="hl-red">构造-物质组合控矿理论</span>”，组合既指成矿条件组合，也指地物化遥信息组合。',
     plain: '找矿三大心法：①求同（相似类比：照猫画虎找常规矿）；②求异（地质异常：专门盯“反常之处”找大矿、怪矿，体面线点交汇处最出大矿）；③求合（组合控矿：单靠一个条件不成矿，必须是有利构造+成矿物质+多源异常叠在一起）。',
     analogy: '求同是按往年真题找原题，求异是抓出题人反常的“压轴新题型”，求合是把多个隐藏线索拼成完整证据链。'
   },
@@ -325,6 +340,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-4-4',
     chapter: 'ch4',
+    tocMark: '课后作业 2 原题 · 4.3',
     title: '矿产预测三层次划分与各阶段任务要求（课后大作业）',
     source: '第4章 2新.pdf · P3-39（课后大作业）',
     colorTag: 'red',
@@ -354,7 +370,7 @@ window.HIGHLIGHTS_DATA = [
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '<span class="hl-red">成矿模型</span>是对<span class="hl-red">一对（一组）相似矿床</span>基本特征的系统整理，是对<span class="hl-red">形成过程、时空分布特点和找矿标志</span>的高度概括，模型<span class="hl-blue">无所谓真假，价值在于适用性和有效性</span>。<br>三大分类：①<span class="hl-red">矿床描述性模型</span>（又称经验/存在/找矿模型：含地质环境+矿床特征描述，<span class="hl-blue">无确切成因含义</span>）；②<span class="hl-red">矿床成因模型</span>（又称理论/概念找矿：着重成矿作用过程及演化，<span class="hl-blue">有明显成因含义</span>，更具实用性）；③<span class="hl-red">矿床品位-吨位模型</span>（坐标图统计拟合，帮助确定<span class="hl-red">勘查目标</span>）。<br>建立的<span class="hl-blue">六项内容</span>：①地质背景；②内部特征；③外部特征；④成因特征；⑤地物化遥综合找矿信息；⑥成矿控制因素。',
+    original: '<span class="hl-red">成矿模型</span>是对<span class="hl-red">一对（一组）相似矿床</span>基本特征的系统整理，是对<span class="hl-red">形成过程、时空分布特点和找矿标志</span>的高度概括，模型<span class="hl-blue">无所谓真假，价值在于适用性和有效性</span>。<br>三大分类及课件实例：①<span class="hl-red">矿床描述性模型</span>（又称经验/存在/找矿模型：含地质环境+矿床特征描述，<span class="hl-blue">无确切成因含义</span>，例：<span class="hl-blue">VMS型矿床</span>）；②<span class="hl-red">矿床成因模型</span>（又称理论/概念找矿：着重成矿作用过程及演化，<span class="hl-blue">有明显成因含义</span>，更具实用性，例：<span class="hl-blue">VMS型 + 内生稀土矿床“源-运-聚-变”模型</span>）；③<span class="hl-red">矿床品位-吨位模型</span>（坐标图统计拟合，帮助确定<span class="hl-red">勘查目标</span>，例：<span class="hl-blue">原生锡矿床</span>）。<br>建立的<span class="hl-blue">六项内容</span>：①地质背景；②内部特征；③外部特征；④成因特征；⑤地物化遥综合找矿信息；⑥成矿控制因素。<span class="hl-blue">六条意义</span>：矿床学进展标志、聚焦关键地质特征、定位所探部位、区分成矿/非成矿环境、助决策者制定最佳流程组合、定性向定量转化关键环节。',
     plain: '成矿模型就是给一类矿床画的“标准画像+成长说明书”：描述性模型只管“长什么样”（不问为什么），成因模型讲清“怎么长成的”，品位-吨位模型用数据曲线告诉你“这类矿一般能挖出多大个头、多高品位”。',
     analogy: '描述性模型像通缉令上的素描外貌特征，成因模型像犯罪心理与作案动机剖析，品位-吨位模型像涉案金额统计分布图。'
   },
@@ -380,43 +396,46 @@ window.HIGHLIGHTS_DATA = [
     colorTag: 'blue',
     colorLabel: '老师标蓝重点',
     importance: 2,
-    original: '卡里斯托夫(1956)将变化性质分两类：①<span class="hl-blue">规则的/坐标性变化</span>（有方向性、平稳性，典型标志是<span class="hl-blue">矿体厚度</span>）；②<span class="hl-blue">偶然的/不规则变化</span>（无规律急剧跳跃，典型标志是<span class="hl-red">有色/稀有/贵金属品位</span>）；实际矿体往往是两者<span class="hl-blue">叠加</span>。<br><span class="hl-red">矿体变化程度</span>包含三个量：<span class="hl-blue">变化幅度</span>（偏离均值的离散度）、<span class="hl-blue">变化速度</span>（相邻点变化快慢）、<span class="hl-blue">变化范围</span>（统计空间域大小）。<br>控制因素：外部形态主受<span class="hl-blue">构造因素</span>及交代作用控制；内部结构受<span class="hl-blue">原生因素</span>（矿化强度、阶段叠加、原生分带、局部构造岩性）和<span class="hl-blue">次生因素</span>（氧化淋滤、次生富集）控制。',
+    original: '卡里斯托夫(1956)将变化性质分两类：①<span class="hl-blue">规则的/坐标性变化</span>（有方向性、平稳性，典型标志是<span class="hl-blue">矿体厚度</span>）；②<span class="hl-blue">偶然的/不规则变化</span>（无规律急剧跳跃，典型标志是<span class="hl-red">有色/稀有/贵金属品位</span>）；实际矿体往往是两者<span class="hl-blue">叠加</span>。<br><span class="hl-red">矿体变化程度</span>包含三个量：<span class="hl-blue">变化幅度</span>（偏离均值的离散度）、<span class="hl-blue">变化速度</span>（相邻点变化快慢）、<span class="hl-blue">变化范围</span>（统计空间域大小）。<br><span class="hl-blue">研究变化程度六注意</span>：①查明基本定量指标（V、含矿系数、品位梯度）作对比分类；②查明三维空间<span class="hl-red">最大变化方向</span>并区分地质部位（氧化/原生、上下盘、中心/边缘）与几何部位（中段/块段/剖面）；③注意取样位置/间距/体积/分析方法的影响；④除品位外还须研究厚度/形态/产状；⑤研究品位与厚度/产状变化的联系；⑥兼顾矿石组分、埋深、密集度、围岩及含矿构造。<br>控制因素：外部形态主受<span class="hl-blue">构造因素</span>及交代作用控制；内部结构受<span class="hl-blue">原生因素</span>（矿化强度、阶段叠加、原生分带、局部构造岩性）和<span class="hl-blue">次生因素</span>（氧化淋滤、次生富集）控制。',
     plain: '矿体数据沿着一条线走，要么平缓递增递减（规则变化，如厚度），要么像心电图上蹿下跳（偶然变化，如金品位）。要完整描述“跳得有多厉害”，必须同时看幅度（跳多高）、速度（隔几步跳一次）和范围（在多大矿段内算的）。',
     analogy: '就像看股市K线：大牛市大熊市的大斜坡是“规则趋势”，每天早盘尾盘的剧烈抖动是“偶然随机”，合起来就是矿体品位曲线。'
   },
   {
     id: 'hl-5-3',
     chapter: 'ch5',
-    title: '变化性质定量表征：统计分布曲线与变化性指数 t',
-    source: '第5章 2.pdf · P6-19',
+    tocMark: '目录红星 ★ + ※ · 5.3 计算必考',
+    title: '变化性质定量表征：统计分布曲线（表5-1）、变化性指数 t（表5-2）与变异函数',
+    source: '第5章 2.pdf · P5-19（均标红色※）',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">统计分布曲线</span>：各因素影响差不多→<span class="hl-blue">正态分布</span>（如均匀沉积铁矿）；受个别富集因素突出影响→<span class="hl-blue">对数正态分布</span>（多数内生有色/稀有金属、微量元素）；单一成矿→<span class="hl-blue">单峰简单分布</span>；多期叠加→<span class="hl-green">双峰/多峰混合分布</span>。<br>2. <span class="hl-red">变化性指数</span>：$t = \\frac{M}{n-2}$（$M$为自然分布曲线中相邻上升下降“符号”变化次数，$n$为样品数）。分类：<span class="hl-blue">0.0~0.2 规则</span>；<span class="hl-blue">0.3~0.5 明显方向性</span>；<span class="hl-blue">0.5~0.7 不明显方向性</span>；<span class="hl-blue">0.8~1.0 不规则</span>。<br>局限：<span class="hl-blue">只反映变化性质和变化速度，不能反映变化幅度</span>。',
+    original: '1. <span class="hl-red">※统计分布曲线</span>：各因素影响差不多→<span class="hl-blue">正态分布</span>（如均匀沉积铁矿）；个别富集因素突出→<span class="hl-blue">对数正态分布</span>（多数内生有色/稀有金属、微量元素）。课件<span class="hl-blue">表5-1 四铁矿床实例</span>：A矿床单峰近正态（单一早期浸染状贫矿化，均值23.5%）；B/C矿床双峰不对称（两期铁矿化空间叠加）；D矿床三峰复杂混合（两期叠加但仍以早期为主、晚期改造不充分）。<br>2. <span class="hl-red">※变化性指数</span>：$t = \\frac{M}{n-2}$（$M$为自然分布曲线相邻上升下降“符号”变化次数，$n$为样品数）。<span class="hl-blue">表5-2 分级</span>：<span class="hl-blue">0.0~0.2 规则</span>；<span class="hl-blue">0.3~0.5 明显方向性</span>；<span class="hl-blue">0.5~0.7 不明显方向性</span>；<span class="hl-blue">0.8~1.0 不规则</span>（原例：$M=3,n=6\\Rightarrow t=0.75$；$M=4,n=13\\Rightarrow t=0.36$）。局限：<span class="hl-blue">只反映变化性质和变化速度，不能反映变化幅度与复杂程度</span>。<br>3. 另有<span class="hl-blue">变异函数曲线分析法</span>（5.3.1.4，地质统计学刻画空间相关性，课件仅列目录了解）。',
     plain: '画柱状图看几座山峰就能猜成矿有几期；算变化性指数 t 就像数折线图拐了多少个弯（M次），除以最大可能拐弯数(n-2)，越接近1说明拐弯越频繁越杂乱，但它不管每次拐弯高低落差有多大！',
     analogy: '一条高频小锯齿路和一条高频深山谷路，拐弯次数 M 一样，t 值就一样——所以 t 只管“颠得频不频”，不管“坑有多深”。'
   },
   {
     id: 'hl-5-4',
     chapter: 'ch5',
-    title: '滑动平均平差曲线与局部/总体相依系数（C₁、C₂）（核心计算）',
-    source: '第5章 2.pdf · P23-39（含例题与大作业）',
+    tocMark: '目录红星 ★ + ※ · 5.3 核心计算+大作业',
+    title: '滑动平均平差曲线与局部/总体相依系数（C₁、C₂）（16点课后大作业核心）',
+    source: '第5章 2.pdf · P23-39 & 第5章 3.pdf · P36-41',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">平差曲线法</span>：用等权滑动平均 $y\'=\\frac{1}{2m+1}\\sum_{i=-m}^{m} y_i$ 消除局部随机干扰（$m$一般取1或2，很少超3；<span class="hl-red">二次平差曲线</span>即可反映总体趋势）。优缺点：能排除局部随机显露总体趋势，但<span class="hl-blue">只能定性不能定量</span>。<br>2. <span class="hl-red">相依系数法（定量）</span>：$C_1 = \\frac{m}{n-2}$（局部相依系数，看原始曲线上某点是否介于相邻两点之间呈单调），$C_2 = \\frac{M}{n-2}$（总体相依系数，看<span class="hl-blue">二次平差序列</span>的单调点数）。<span class="hl-red">相依系数越大，规律性越强</span>（0.9~1完全相依、0.7~0.9基本、0.5~0.7大致、0.3~0.5不相依、<0.3完全不相依），结合 $C_1, C_2$ 查表5-4评定Ⅰ~Ⅴ类变化性质。',
+    original: '1. <span class="hl-red">※平差曲线法</span>：等权滑动平均 $y\'=\\frac{1}{2m+1}\\sum_{i=-m}^{m} y_i$ 滤除局部随机干扰（$m$取1或2，很少超3；三点平差首尾点用端点重复法 $1,1,2$ 与 $n-1,n,n$，保证算术均值严格守恒 $\\bar{C}=\\bar{C}_1=\\bar{C}_2$；<span class="hl-red">二次平差曲线</span>即可显露总体趋势）。缺点：<span class="hl-blue">只能定性不能定量</span>。<br>2. <span class="hl-red">※相依系数法（定量）</span>：$C_1 = \\frac{m}{n-2}$（局部相依系数，数原始序列中间 $n-2$ 点中严格介于左右邻点之间的单调点数），$C_2 = \\frac{M}{n-2}$（总体相依系数，数<span class="hl-blue">二次平差序列</span>的单调点数）。<span class="hl-red">相依系数越大，规律性越强</span>（表5-3：0.9~1完全、0.7~0.9基本、0.5~0.7大致、0.3~0.5不相依、<0.3完全不相依），联查<span class="hl-blue">表5-4</span>评定Ⅰ~Ⅴ类变化性质。<br>3. <span class="hl-green">考场神技验算</span>：相邻值无相等时，中间每点要么是折返拐点（计入 $M$）、要么单调夹在两侧之间（计入 $m$），必满足 $C_1 + t = 1$！完整 16 点大作业表 2 与解题步骤见下方专题。',
     plain: '原始品位上蹿下跳看不清走势，就拿相邻3个数求平均（三点滑动平差），滚两遍（二次平差）曲线就丝滑了！接着数中间 (n-2) 个点里有多少个点乖乖夹在左右两邻居中间（不突兀折返），占比高就是相依性强、规律性好。',
     analogy: '就像股票软件里的“5日均线”：日K线上下乱跳（原始值），画个平滑均线（二次平差）就能看清大盘是稳步上涨还是纯属瞎震荡。'
   },
   {
     id: 'hl-5-5',
     chapter: 'ch5',
+    tocMark: '目录红星 ★ + ※ · 5.3 计算必考',
     title: '变化程度五大定量指标（均方差/变化系数、二级差J、含矿系数Kp、矿化强度Ic、边界模数μk）',
-    source: '第5章 3.pdf · P4-35',
+    source: '第5章 3.pdf · P4-35（全5节标红色※）',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">均方差</span> $\\sigma_x$（小样本 <span class="hl-red">n&lt;25~50 分母用 n-1</span>）衡量绝对离散；<span class="hl-red">变化系数</span> $V = \\frac{\\sigma_x}{\\bar{x}}\\times 100\\%$ 消除均值大小影响，反映<span class="hl-blue">偶然变化复杂程度</span>，但<span class="hl-green">不能反映空间排列顺序/方向性变化</span>。<br>2. <span class="hl-red">二级差平均数与变化指标</span>：$\\Delta\'\'_{cp}=\\frac{\\sum|\\Delta\'\'_i x|}{n-2}$，$J=\\frac{\\Delta\'\'_{cp}}{\\bar{x}}$，反映<span class="hl-red">方向性变化</span>（等距线性变化时为0），但受<span class="hl-blue">点距不等</span>影响大。<br>3. <span class="hl-red">含矿系数</span> $K_p=L_p/L_0$（线/面/体，0~1）反映<span class="hl-red">矿化连续性</span>（1连续、0.7~1微间断、0.4~0.7间断、<0.4极间断）；边界品位越低，连续性越好。<br>4. <span class="hl-red">矿化强度指数</span> $I_c=\\bar{c}_i/\\bar{c}$ 反映局部相对富集程度，评价须结合<span class="hl-blue">矿化广度</span>。<br>5. <span class="hl-red">矿体边界模数</span> $\\mu_k=L_0/L_k \\in (0,1]$（等面积圆/矩形/椭圆周长÷实际周长）反映<span class="hl-red">外形复杂程度</span>，<span class="hl-blue">模数越小越复杂，越大越简单</span>；缺点是不同断面差异大且不能反映凹凸频率。',
+    original: '1. <span class="hl-red">※均方差</span> $\\sigma_x$（小样本 <span class="hl-red">n&lt;25~50 分母用 n-1</span>）衡量绝对离散；<span class="hl-red">变化系数</span> $V = \\frac{\\sigma_x}{\\bar{x}}\\times 100\\%$ 消除均值大小影响，反映<span class="hl-blue">偶然变化复杂程度</span>，但<span class="hl-green">不能反映空间排列顺序/方向性变化</span>。<br>2. <span class="hl-red">※二级差平均数与变化指标</span>：$\\Delta\'\'_{cp}=\\frac{\\sum|\\Delta\'\'_i x|}{n-2}$，$J=\\frac{\\Delta\'\'_{cp}}{\\bar{x}}$，反映<span class="hl-red">方向性变化</span>（等距线性变化时为0），但<span class="hl-blue">非线性变化或点距不等时意义不大</span>。<br>3. <span class="hl-red">※含矿系数</span> $K_p=L_p/L_0=S_p/S_0=V_p/V_0$（表5-8：1连续、0.7~1微间断、0.4~0.7间断、<0.4极间断）反映<span class="hl-red">矿化连续性</span>；边界品位越低连续性越好，初期算线含矿系数、后期算面/体含矿系数。<br>4. <span class="hl-red">※矿化强度指数</span> $I_c=\\bar{c}_i/\\bar{c}$ 反映局部相对富集程度，评价须结合<span class="hl-blue">矿化广度</span>（如<span class="hl-blue">网脉状</span>强度低但广度大具工业价值；某些<span class="hl-blue">脉状</span>厚度小但强度大也可圈为工业矿体）。<br>5. <span class="hl-red">※矿体边界模数</span> $\\mu_k=L_0/L_k \\in (0,1]$（等轴用等面积圆 $2\\pi\\sqrt{S_p/\\pi}$、板/脉用等面积矩形 $2(l+S/l)$、透镜用椭圆 $l(4+1.1M+1.2M^2)/2$）反映<span class="hl-red">外形复杂程度</span>，<span class="hl-blue">模数越小越复杂，越大越简单</span>；缺点是不同断面变化大且不能反映边界凹凸频率及有无规律性。',
     plain: '五个定量尺子各量一维度：①变化系数V比不同矿种谁更跳（但不认顺序）；②变化指标J专门治V不认顺序的毛病；③含矿系数Kp量“矿体断不断”；④矿化强度Ic量“哪段更肥”；⑤边界模数μk量“矿体边界弯不弯”。',
     analogy: '同样是1、3、5、7、9这几个数，按顺序排和打乱排，方差和变化系数V完全一样！这时候必须掏出二级差J，按顺序排J=0，乱排J直接飙升，一眼识破！'
   },
@@ -425,6 +444,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-6-1',
     chapter: 'ch6',
+    tocMark: '目录标「重」· 6.2',
     title: '矿体三类延展形态与勘查工程布置四原则、选择八要点',
     source: '第6章 1.pdf · P5-16',
     colorTag: 'red',
@@ -437,6 +457,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-6-2',
     chapter: 'ch6',
+    tocMark: '目录标「重」· 6.2',
     title: '四种总体布置形式：勘探线 vs 勘探网（四网型）vs 水平勘探 vs 灵活布置',
     source: '第6章 1.pdf · P17-40',
     colorTag: 'red',
@@ -454,13 +475,14 @@ window.HIGHLIGHTS_DATA = [
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '工程间距 $S_0 = S/n$，表示法为走向距 $A$ × 倾向斜距 $B$（薄矿体穿底板、厚矿体穿中心线）。<br><span class="hl-red">合理勘查网密度</span>：误差在允许范围内的<span class="hl-red">最稀</span>网度。<span class="hl-red">极限工程数量</span>：精度-工程量曲线上<span class="hl-blue">梯度变化最大拐点</span>对应的工程数，超过即经济不合理。<br>影响因素4条：矿体地质特征、勘查阶段与储量级别、勘探技术手段（同级别<span class="hl-blue">坑道可略稀于钻探</span>）、水文地质条件。<br>确定4大方法：①<span class="hl-purple">类比法</span>（最常用，尤其勘查初期，参考规范但不能硬套）；②<span class="hl-blue">加密法</span>（先稀后密，加密前后形态与储量误差不超限则原网度合理）；③<span class="hl-blue">稀空法</span>（先密后放稀1~2倍对比）；④<span class="hl-blue">探采资料对比法</span>（开采后与开采前同块段对比）。验证注意事项：<span class="hl-blue">以小块段为主</span>、各种放稀网度一律与<span class="hl-blue">最密网度</span>对比！',
+    original: '工程间距 $S_0 = S/n$，表示法为走向距 $A$ × 倾向斜距 $B$（薄矿体穿底板、厚矿体穿中心线）。<br><span class="hl-red">合理勘查网密度</span>：误差在允许范围内的<span class="hl-red">最稀</span>网度。<span class="hl-red">极限工程数量</span>：精度-工程量曲线上<span class="hl-blue">梯度变化最大拐点</span>对应的工程数，超过即经济不合理。<br>影响因素4条：矿体地质特征、勘查阶段与储量级别、勘探技术手段（同级别<span class="hl-blue">坑道可略稀于钻探</span>）、水文地质条件。<br>确定方法：①<span class="hl-purple">类比法</span>（最常用，尤其勘查初期，参考各矿种规范但不能硬套）；②<span class="hl-blue">加密法</span>（先稀后密，加密前后形态与储量误差不超限则原网度合理）；③<span class="hl-blue">稀空法</span>（先密后放稀1~2倍对比）；④<span class="hl-blue">探采资料对比法</span>（开采后与开采前同块段对比）；此外还可辅以<span class="hl-blue">数理统计法</span>（结合变化系数求点数）与<span class="hl-blue">动态确认</span>（随工程揭露实时修正间距）。验证注意事项：<span class="hl-blue">抓主要影响因素、选代表性地段、以小块段误差为主、各种放稀网度一律与最密网度对比</span>！',
     plain: '打孔太稀会漏矿、太密白花冤枉钱，所以找那个“精度刚好够用且最省钱”的拐点（合理网度）。四种找间距的办法：类比法是抄邻居作业，加密法是先稀再补看变不变，稀空法是先密再抽掉一半看准不准，探采对比法是挖出来后“事后复盘”。',
     analogy: '就像像素分辨率：1080P 和 4K 肉眼已够清晰（拐点），再花十倍成本升到 16K 提升微乎其微（超过极限工程数量，性价比暴跌）。'
   },
   {
     id: 'hl-6-4',
     chapter: 'ch6',
+    tocMark: '目录标「难」· 6.4',
     title: '钻探工程设计（直/斜/定向孔）、终孔要求与四大质量指标',
     source: '第6章 2.pdf · P4-23',
     colorTag: 'red',
@@ -473,12 +495,13 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-6-5',
     chapter: 'ch6',
-    title: '原始与综合地质编录、坑探展开方式与岩心钻编录计算（必考）',
-    source: '第6章 2.pdf · P25-62 / 第6章 3.pdf · P3-36',
+    tocMark: '目录标「难」· 6.4',
+    title: '原始与综合地质编录、坑探展开方式、岩心钻编录计算与施工顺序（必考）',
+    source: '第6章 2.pdf · P25-62 / 第6章 3.pdf · P3-47',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">地质编录</span>分<span class="hl-blue">原始地质编录</span>（直观感性认知：文字+素描/柱状图+样品标本）与<span class="hl-blue">综合地质编录</span>（系统深化飞跃：报告+地质图剖面图+储量表）。<br>2. <span class="hl-red">坑探展开方式</span>：探槽常用<span class="hl-red">一底一壁 + 坡度展开法</span>；浅井常用<span class="hl-red">四壁逆时针平行展开</span>；穿脉常用<span class="hl-red">压平法（压顶法）</span>（两壁外掀、顶板下压；旋转法少用），弯曲>15°分段素描；沿脉用壁/顶+掌子面。<br>3. <span class="hl-red">钻探岩心编录</span>：①编号：长度<span class="hl-blue">&gt;10cm岩心、&gt;5cm矿心</span>用<span class="hl-red">代分数</span>（整数=回次号，分母=本回次编号总块数，分子=第几块）；②<span class="hl-red">残留岩心上推</span>：完整岩心长>进尺时，本回次按100%计，超出部分上推，<span class="hl-blue">最多上推3个回次</span>；破碎成砂粉状<span class="hl-blue">不准上推</span>；③<span class="hl-red">换层孔深计算</span>：回次内无残留 $H=H_1+l_m/n$，有残留 $H=H_1-l_1+l_m/n$；回次间等于上回次止孔深；空回次取上止孔深+空回次进尺的 1/2；④<span class="hl-blue">岩心轴夹角</span>（标志面与岩心轴面夹角，量角器法测量）。',
+    original: '1. <span class="hl-red">地质编录</span>分<span class="hl-blue">原始地质编录</span>（直观感性认知：文字+素描/柱状图+样品标本）与<span class="hl-blue">综合地质编录</span>（系统深化飞跃：报告+地质图剖面图+储量表）。<br>2. <span class="hl-red">坑探展开方式（比例尺1:50~1:100）</span>：①<span class="hl-blue">探槽</span>：一壁一底+坡度展开，拐弯处可分段或壁画铅垂线标新方位；②<span class="hl-blue">浅井</span>：一壁/相邻两壁/<span class="hl-red">四壁逆时针平行展开</span>（最常用）；③<span class="hl-blue">穿脉</span>：<span class="hl-red">压平法（压顶法）</span>（两壁外掀、顶板下压，最常用；旋转法因位置相反少用），弯曲&gt;15°分段素描、&lt;15°有顶完整壁重叠/背壁完整两法，顶板坍塌顺倾向投影；④<span class="hl-blue">沿脉</span>：一顶 / <span class="hl-blue">一壁一顶</span> / <span class="hl-blue">两壁一顶</span> + 掌子面（掌子面按序编号并与顶板图直线对应）。<br>3. <span class="hl-red">钻探岩心编录（10步骤）</span>：①编号：长度<span class="hl-blue">&gt;10cm岩心、&gt;5cm矿心</span>用<span class="hl-red">代分数</span>（整数=回次号，分母=总块数，分子=序号）；②<span class="hl-red">残留岩心上推</span>：完整岩心长&gt;进尺时本回次100%，超出上推<span class="hl-blue">最多3个回次</span>，砂粉状<span class="hl-blue">不准上推</span>；③<span class="hl-red">换层孔深</span>：无残留 $H=H_1+l_m/n$，有残留 $H=H_1-l_1+l_m/n$，空回次取上止孔深+1/2空进尺；④<span class="hl-blue">岩心轴夹角</span>（量角器法）、<span class="hl-blue">简易水文观测</span>（划含水/隔水层与水位）、<span class="hl-blue">终孔验收与孔段封闭</span>（地质提要求、探矿设计、机场执行）、柱状图比例尺 <span class="hl-blue">1:100~1:500</span>。<br>4. <span class="hl-red">施工顺序四原则（6.4.3）</span>：<span class="hl-blue">由已知到未知、由近及远、由浅到深、由稀到密</span>（首批放在最有把握地段为下批提供依据，避免浪费）。',
     plain: '坑探编录就像把地下长方体盒子剪开摊平在方格纸上：探槽画一底一壁，浅井四面墙逆时针摊开，穿脉把天花板压平两壁掀开。钻探岩心最爱考两个计算：超出进尺的残留岩心往回推最多3个回次，回次内换层深度按采取率反算真实进尺！',
     analogy: '就像拆快递纸箱画展平图（坑道展开），以及吃一根夹心脆筒时断了一节（岩心磨损只剩80%），想算夹心换口味的准确位置，得把剩下的长度除以0.8还原真实深度！'
   },
@@ -499,6 +522,7 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-7-2',
     chapter: 'ch7',
+    tocMark: '目录标「重」· 7.2',
     title: '矿产取样的核心问题、四步程序、三大原则与四种取样类型',
     source: '第7章 1.pdf · P23-30',
     colorTag: 'red',
@@ -511,18 +535,20 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-7-3',
     chapter: 'ch7',
+    tocMark: '目录标「重」· 7.2 采集重点',
     title: '六种坑探采样法与钻探采样法（刻槽法细节+代表性/经济性排序）',
     source: '第7章 1.pdf · P31-70 / 第7章 2.pdf · P5-15',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">刻槽法（最常用）</span>：矩形断面（宽×深）；确定断面规格用类比法与试验法（<span class="hl-blue">共槽法/重叠刻槽</span>按面积合并、适于矿化极不均匀，广为采用；<span class="hl-blue">分槽法/并列刻槽</span>独立刻取、适于较均匀）；样长一般<span class="hl-blue">不大于最小可采厚度或夹石剔除厚度</span>；水平坑道采于高出底板<span class="hl-blue">1~1.4m腰线</span>，沿脉采掌子面/顶板；连续分段采样最后一段<span class="hl-green">&lt;1/2样长合并前一样，&gt;1/2单独成样</span>；<span class="hl-red">同一件样不得跨越不同矿种、矿层、自然类型或工业品级，顶底板必须各有一件控制样</span>。<br>2. 其他5法：<span class="hl-blue">剥层法</span>（薄脉/极不均匀/检查采样精度/取选矿大样）；<span class="hl-blue">全巷法</span>（数吨~数十吨，工艺/物理样及检查精度，最精确但最贵）；<span class="hl-blue">网格法/打块法</span>（矿石极坚硬难刻槽，15~50点重2~5kg）；<span class="hl-blue">攫取法/拣块法</span>（矿堆/矿车/选矿场唯一有效、商品取样最佳，缺点不能分段）；<span class="hl-blue">打眼法/炮眼法</span>（均匀块状/浸染状、矿厚>坑道断面可代坑道揭边界）。<br>3. <span class="hl-red">排序必背</span>：代表性 <span class="hl-red">全巷 &gt; 剥层</span>；经济简易度 <span class="hl-red">攫取 → 方格 → 刻槽 → 剥层 → 全巷</span>。<br>4. <span class="hl-blue">钻探采样</span>：大口径<span class="hl-blue">劈半法</span>（一半化验一半留存），小口径(45/59mm)全矿心作样；采取率低或有选择性磨损时补采矿粉。',
+    original: '1. <span class="hl-red">刻槽法（最常用）</span>：矩形断面（宽×深）；确定断面规格用类比法与试验法（<span class="hl-blue">共槽法/重叠刻槽</span>按面积合并、适于矿化极不均匀，广为采用；<span class="hl-blue">分槽法/并列刻槽</span>独立刻取、适于较均匀）；样长一般<span class="hl-blue">不大于最小可采厚度或夹石剔除厚度</span>；水平坑道采于高出底板<span class="hl-blue">1~1.4m腰线</span>，沿脉采掌子面/顶板；连续分段采样最后一段<span class="hl-green">&lt;1/2样长合并前一样，&gt;1/2单独成样</span>；<span class="hl-red">同一件样不得跨越不同矿种、矿层、自然类型或工业品级，顶底板必须各有一件控制样</span>。<br>2. 其他5法：<span class="hl-blue">剥层法</span>（薄脉/极不均匀/检查采样精度/取选矿大样）；<span class="hl-blue">全巷法</span>（数吨~数十吨，工艺/物理样及检查精度，最精确但最贵）；<span class="hl-blue">网格法/打块法</span>（矿石极坚硬难刻槽，15~50点重2~5kg）；<span class="hl-blue">攫取法/拣块法</span>（矿堆/矿车/选矿场唯一有效、商品取样最佳，缺点不能分段）；<span class="hl-blue">打眼法/炮眼法</span>（均匀块状/浸染状、矿厚&gt;坑道断面可代坑道揭边界）。<br>3. <span class="hl-red">排序必背</span>：代表性 <span class="hl-red">全巷 &gt; 剥层</span>；经济简易度 <span class="hl-red">攫取 → 方格 → 刻槽 → 剥层 → 全巷</span>。<br>4. <span class="hl-blue">钻探采样</span>：①<span class="hl-blue">岩心钻采样</span>（矿体及顶底板3~5m采取率≥80%、围岩≥70%；大口径<span class="hl-blue">劈半法</span>一半化验一半留存，小口径45/59mm全矿心作样；采取率低或有选择性磨损使软矿物向矿粉集中时须补采<span class="hl-blue">矿粉</span>）；②<span class="hl-blue">冲击钻采样</span>（采集岩屑/砂样，常用于砂矿与疏松层）。',
     plain: '坑探采样六兄弟各有绝活：刻槽是日常主力（记住共槽抗不均、腰线1~1.4m、尾段过半单立、绝不跨层！）；剥层和全巷是“昂贵的终极质检员”；石头太硬敲不动槽就用网格打块；矿堆矿车只能用绳网攫取法。',
     analogy: '就像验收一卡车苹果：全巷法=全车倒出来挨个查（最准最贵），剥层法=刮整面查，刻槽法=切一条标准长沟（性价比主力），网格法=按格子随机摸，攫取法=直接往果堆上铺网抓。'
   },
   {
     id: 'hl-7-4',
     chapter: 'ch7',
+    tocMark: '目录标「重」· 7.2 加工必考',
     title: '样品间距确定三法与切乔特公式（样品加工必考计算）',
     source: '第7章 2.pdf · P16-38',
     colorTag: 'red',
@@ -535,13 +561,27 @@ window.HIGHLIGHTS_DATA = [
   {
     id: 'hl-7-5',
     chapter: 'ch7',
-    title: '四类化学分析、小/大体重测定、湿度与松散系数、五级选冶试验',
-    source: '第7章 2.pdf · P43-68',
+    tocMark: '目录标「重」· 7.2 测试试验',
+    title: '矿物矿相学鉴定、四类化学分析、物性测定（体重/湿度/抗压/松散）与五级选冶试验',
+    source: '第7章 2.pdf · P40-68',
     colorTag: 'red',
     colorLabel: '老师标红必考',
     importance: 3,
-    original: '1. <span class="hl-red">四类化学分析</span>：①<span class="hl-blue">基本分析</span>（主元素，数量最多，圈矿体估储量）；②<span class="hl-blue">组合分析</span>（伴生有益及有害组分，由基本分析副样合并）；③<span class="hl-blue">合理分析/物相分析</span>（确定元素赋存矿物相，分界线两侧采5~20个）；④<span class="hl-blue">全分析</span>（了解所有成分，宜在<span class="hl-red">勘查初期</span>做，每类1~2个、全矿区≤20个）。<br>2. <span class="hl-red">体重/湿度/松散系数</span>：<br>• <span class="hl-blue">小体重（涂蜡排水法）</span>：$D=\\frac{W}{V_1-V_2}$，$V_2=\\frac{W_1-W}{d}$（蜡密度 $d=0.93$），每品级测<span class="hl-green">20~50个</span>；因不含裂隙孔洞，故<span class="hl-blue">小体重 &gt; 大体重</span>，需用大体重（全巷法/样坑法≥0.125m³，每品级<span class="hl-green">1~2个</span>）校正。<br>• <span class="hl-blue">矿石湿度</span>：$B=\\frac{W_{sh}-W_g}{W_{sh}}\\times 100\\%$（分母为<span class="hl-red">湿重</span>！因体重多为湿体重而品位是干品位，估算储量须统一）。<br>• <span class="hl-blue">松散系数</span>：$K_s=V_s/V_y$（通常 <span class="hl-blue">1.2~1.6</span>，爆破后体积增大20%~60%）。<br>3. <span class="hl-red">五级选冶试验</span>（循序渐进不可逾越）：<span class="hl-blue">可选（冶）性试验 → 实验室流程试验 → 实验室扩大连续试验 → 半工业试验 → 工业试验</span>（前三勘查单位做，第四勘查与工业配合，第五工业部门做）。',
-    plain: '化学分析分工明确：基本查主矿、组合查副矿与杂质、合理查矿物长啥相态、全分析初期摸全景。体重一定记牢“小体重偏大（没算大裂缝），大体重来纠偏”；湿度分母是湿重别写反；选冶试验从烧杯级别一步步放大到工厂试生产，绝不能跳级！',
+    original: '1. <span class="hl-blue">矿物学与矿相学鉴定</span>：以偏光/矿相显微镜鉴定为主（光片、薄片、单矿物样），辅以电子探针等，查明矿物组分及含量（目估/统计）、组构与嵌布粒度、元素赋存状态，并结合物相分析确定矿石氧化程度与划分矿石类型。<br>2. <span class="hl-red">光谱与四类化学分析</span>：<span class="hl-blue">光谱分析</span>用于普查与排查伴生有益/有害元素为组合分析定项目；化学分析分四类：①<span class="hl-blue">基本分析</span>（主元素，数量最多，圈矿体估储量）；②<span class="hl-blue">组合分析</span>（伴生有益及有害组分，由基本分析副样合并）；③<span class="hl-blue">合理分析/物相分析</span>（确定元素赋存矿物相，分界线两侧采5~20个）；④<span class="hl-blue">全分析</span>（了解所有成分，宜在<span class="hl-red">勘查初期</span>做，每类1~2个、全矿区≤20个）。<br>3. <span class="hl-red">物理技术性质（体重/湿度/抗压强度/松散系数）</span>：<br>• <span class="hl-blue">小体重（涂蜡排水法）</span>：$D=\\frac{W}{V_1-V_2}$，$V_2=\\frac{W_1-W}{d}$（蜡密度 $d=0.93$），每品级测<span class="hl-green">20~50个</span>；因不含裂隙孔洞，故<span class="hl-blue">小体重 &gt; 大体重</span>，需用大体重（全巷法/样坑法≥0.125m³，每品级<span class="hl-green">1~2个</span>）校正。<br>• <span class="hl-blue">矿石湿度</span>：$B=\\frac{W_{sh}-W_g}{W_{sh}}\\times 100\\%$（分母为<span class="hl-red">湿重</span>！因体重多为湿体重而品位是干品位，估算储量须统一）；<span class="hl-blue">抗压强度</span>服务采矿稳固性评价；<span class="hl-blue">松散系数</span>：$K_s=V_s/V_y$（通常 <span class="hl-blue">1.2~1.6</span>，爆破后体积增大20%~60%）。<br>4. <span class="hl-red">五级选冶试验</span>（循序渐进不可逾越）：<span class="hl-blue">可选（冶）性试验 → 实验室流程试验 → 实验室扩大连续试验 → 半工业试验 → 工业试验</span>（前三勘查单位做，第四勘查与工业配合，第五工业部门做）。',
+    plain: '测试全套分工明确：先在显微镜下看矿物长相与嵌布（矿相鉴定），再用化学四分析（基本查主矿、组合查副矿与杂质、合理查相态、全分析初期摸全景），接着测物理四大项（小体重偏大需大体重纠偏、湿度分母是湿重、抗压看岩石硬不硬、松散看炸完膨多大），最后五级选冶试验由烧杯到工厂绝不跳级！',
     analogy: '小体重像从芝士里切出一块没气泡的实心小块称密度（必然偏重），大体重像整块带洞芝士称密度；选冶五级试验就像新菜研发：自家小试→定菜谱→连续出餐试做→试点门店试卖→全国连锁量产。'
+  },
+  {
+    id: 'hl-7-6',
+    chapter: 'ch7',
+    tocMark: '目录标「重」· 7.2 结果整理',
+    title: '取样结果的综合整理与研究（品位分布、空间变化与元素间相关性）',
+    source: '第7章 2.pdf · P71-79, P85（小结专页）',
+    colorTag: 'blue',
+    colorLabel: '老师标蓝重点',
+    importance: 2,
+    original: '取样化验结果除供圈矿估储外，还须做三大综合研究：<br>1. <span class="hl-blue">品位统计分布特征</span>：作直方图（统计分布曲线）、确定分布类型、算统计特征值并作地质解释（检验成矿理论、预测远景）。<br>2. <span class="hl-blue">品位空间变化特征</span>：含<span class="hl-red">趋势性</span>（品位随空间位置改变，反映<span class="hl-blue">总体变化特征</span>）与<span class="hl-red">连续性</span>（相邻空间点品位变化关系，代表<span class="hl-blue">局部变化特征</span>），方法有图解法、趋势函数法、自相关函数法、变异函数法。<br>3. <span class="hl-blue">元素间相关性与控矿因素分析</span>：常用图解法、相关系数及相关比——①<span class="hl-blue">品位-厚度关系曲线</span>（脉状矿常见同升同降）；②<span class="hl-blue">垂直纵投影品位等值线图</span>（直观圈定富矿柱产状与倾伏角，指导后续工程布置）；③<span class="hl-blue">元素相关散点图</span>（如 Pb、Zn 与伴生 Cd、In、Ga 相关性）；④<span class="hl-blue">直观地质分析法</span>（叠加地质背景，如耐火黏土成矿盆地最深处 $Al_2O_3$ 与 $TiO_2$ 含量最高、耐火度最佳）。',
+    plain: '化验单拿到手绝不是往储量表里一填就完事，还要“榨干数据价值”：画直方图看品位怎么分布、画等值线找富矿柱往哪斜、画散点图看主矿和伴生稀有金属是不是“绑在一起涨”，再叠回地质图找规律指导下一轮打钻！',
+    analogy: '就像体检完不只看几个红箭头，而是把所有指标画成趋势图和关联图，找出“哪个部位最严重（富矿柱）、哪两项指标总一起升高（元素相关）”，精准开方子！'
   }
 ];
