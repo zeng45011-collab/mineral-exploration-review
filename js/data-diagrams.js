@@ -576,7 +576,7 @@ window.DIAGRAMS_DATA = [
       <rect x="596" y="302" width="286" height="86" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
       <text x="739" y="324" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6B21A8">赵鹏大“三联式”成矿预测</text>
       <text x="739" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">地质异常 ＋ 成矿多样性 ＋ 矿床谱系</text>
-      <text x="739" y="368" text-anchor="middle" font-size="10.8" fill="#64748B">三大理论：相似类比 · 求异(地质异常) · 定量组合控矿</text>
+      <text x="739" y="368" text-anchor="middle" font-size="10.4" fill="#64748B">三大理论：相似类比 · 地质异常致矿 · 地质条件组合控矿</text>
     </svg>`
   },
 
@@ -601,23 +601,23 @@ window.DIAGRAMS_DATA = [
 
       <!-- 漏斗三层梯形（左侧 x=24..460）+ 右侧任务要点对照卡 -->
       <polygon points="32,24 448,24 412,96 68,96" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.6"/>
-      <text x="240" y="51" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-blue)">① 第一层次：成矿区带预测</text>
-      <text x="240" y="72" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">小比例尺（1:20万 ~ 1:50万及更小）</text>
-      <text x="240" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-blue)">产出：圈定【成矿远景区】</text>
+      <text x="240" y="51" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-blue)">① 第一层次：区域预测（Ⅱ/Ⅲ级带）</text>
+      <text x="240" y="72" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">小比例尺（1:100万 ~ 1:50万）</text>
+      <text x="240" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-blue)">产出：成矿远景区（100~500 km²，单区&lt;400）</text>
 
       <line x1="240" y1="98" x2="240" y2="114" stroke="var(--svg-blue)" stroke-width="2" marker-end="url(#f42-arr)"/>
 
       <polygon points="74,118 406,118 370,190 110,190" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.6"/>
-      <text x="240" y="145" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-amber)">② 第二层次：矿田预测</text>
-      <text x="240" y="165" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">中比例尺（1:5万 ~ 1:2.5万）</text>
-      <text x="240" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-amber)">产出：圈定【找矿靶区】</text>
+      <text x="240" y="145" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-amber)">② 第二层次：矿田预测（Ⅲ/Ⅳ级带）</text>
+      <text x="240" y="165" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">中比例尺（1:20万 ~ 1:10万）</text>
+      <text x="240" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-amber)">产出：找矿靶区（30~50 km²）</text>
 
       <line x1="240" y1="192" x2="240" y2="208" stroke="var(--svg-blue)" stroke-width="2" marker-end="url(#f42-arr)"/>
 
       <polygon points="114,212 366,212 330,284 150,284" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.8"/>
-      <text x="240" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-red)">③ 第三层次：矿床(体)预测</text>
-      <text x="240" y="257" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">大比例尺（1:1万 ~ 1:500）</text>
-      <text x="240" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-red)">圈定【找矿地段与预测矿体】</text>
+      <text x="240" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-red)">③ 第三层次：大比例尺预测</text>
+      <text x="240" y="257" text-anchor="middle" font-size="11.2" fill="var(--svg-text)">1:5万(≤10km²) / 1:2.5万~1:1万(≤1~2km²)</text>
+      <text x="240" y="275" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--svg-red)">隐伏矿体靶区 + 验证工程设计</text>
 
       <!-- 右侧各层核心任务对比说明 -->
       <rect x="478" y="24" width="356" height="72" rx="8" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
@@ -1313,6 +1313,205 @@ window.DIAGRAMS_DATA = [
       <text x="514" y="336" font-size="11.8" fill="#334155">• 最大缩减次数：<tspan font-weight="700" font-family="var(--font-mono)" fill="#DC2626">n ≤ log(Q1/Q2) / log2</tspan>（必须<tspan font-weight="700" fill="#DC2626">向下取整</tspan>!）</text>
       <text x="514" y="358" font-size="11.8" fill="#334155">• 化验终目标：样品重 <tspan font-weight="700">50~200 g</tspan>，粒度 <tspan font-weight="700">0.1 mm</tspan></text>
       <text x="514" y="382" font-size="11.5" font-weight="600" fill="#065F46">• 样品合并三原则：按原始重量比 · 同矿石类型品级 · 同采样方法</text>
+    </svg>`
+  },
+
+  // ========================================================================
+  // 第 8 章 · 图 8-1：矿体圈定、夹石剔除、内插法可采边界与有限/无限外推原理图
+  // ========================================================================
+  {
+    id: 'fig-ch8-delineation',
+    chapter: 'ch8',
+    highlightId: 'hl-8-2',
+    kind: 'svg',
+    title: '图 8-1 · 矿体圈定五规则、内插法确定可采边界与有限/无限外推（尖推 vs 平推）图解',
+    source: '第8章 1.pdf · P29-58（目录红盾「重」+ 课后作业 4 原理）',
+    caption: '一图打通第 8 章 8.2 核心考点：① 左图还原「课后作业 4」单工程圈矿精髓：ZK3 中间夹石 3m ≥ 剔除厚 2m 必须拆成Ⅰ、Ⅱ两矿体，两孔间按中点法 1/2 尖推，东侧无孔按无限外推 1/2 尖推（虚线）；② 右上掌握内插法相似三角形公式 x=(mB-mE)/(mB-mA)·R；③ 右下牢记热液多尖推（1/2）、沉积层状多平推（1/4），邻孔见矿化可推 2/3 尖 / 1/3 平，米百分率不外推！',
+    svg: `<svg viewBox="0 0 920 410" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
+      <rect width="920" height="410" fill="var(--svg-bg)" rx="8"/>
+
+      <!-- 左侧：剖面矿体圈定 + 夹石剔除 + 中点法尖灭 + 东侧无限外推（还原作业4结构） -->
+      <rect x="18" y="18" width="510" height="374" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="34" y="42" font-size="13" font-weight="700" fill="var(--svg-text)">A. 勘探线剖面矿体圈定示范（单工程 → 夹石剔除 → 尖灭外推）</text>
+
+      <!-- 地表线 -->
+      <path d="M34,88 Q160,72 300,82 Q420,90 510,80" fill="none" stroke="var(--svg-green)" stroke-width="2.5"/>
+      <text x="486" y="72" text-anchor="middle" font-size="10.5" fill="var(--svg-green)" font-weight="700">地表线</text>
+
+      <!-- 四个钻孔 ZK1..ZK4 -->
+      <g stroke="var(--svg-stroke-strong)" stroke-width="1.8" stroke-dasharray="4 3">
+        <line x1="88" y1="82" x2="88" y2="318"/>
+        <line x1="196" y1="78" x2="196" y2="326"/>
+        <line x1="308" y1="83" x2="308" y2="338"/>
+        <line x1="418" y1="86" x2="418" y2="342"/>
+      </g>
+      <g font-size="11" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)" text-anchor="middle">
+        <text x="88" y="70">ZK1(无矿)</text><text x="196" y="68">ZK2</text>
+        <text x="308" y="72">ZK3</text><text x="418" y="74">ZK4</text>
+      </g>
+
+      <!-- Ⅰ号矿体（左侧中点法尖灭 + 右侧1/2尖推虚线） -->
+      <polygon points="142,175 196,136 308,144 418,154 418,200 308,204 196,210" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+      <polygon points="418,154 474,178 418,200" fill="var(--svg-red-soft)" fill-opacity="0.55" stroke="var(--svg-red)" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <text x="252" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-red)">Ⅰ号工业矿体</text>
+
+      <!-- 夹石带标注（ZK3 H23-H25 3m ≥ 剔除厚2m） -->
+      <rect x="300" y="206" width="16" height="24" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.4"/>
+      <line x1="316" y1="218" x2="352" y2="218" stroke="var(--svg-amber)" stroke-width="1.3"/>
+      <rect x="352" y="205" width="152" height="26" rx="5" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <text x="428" y="222" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-amber)">夹石 3m ≥ 2m → 必须剔除!</text>
+
+      <!-- Ⅱ号矿体（ZK3 下段 + ZK4 下段 + 两侧尖灭） -->
+      <polygon points="252,262 308,232 418,248 418,284 308,292" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="2"/>
+      <polygon points="418,248 474,266 418,284" fill="var(--svg-blue-soft)" fill-opacity="0.55" stroke="var(--svg-blue)" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <text x="362" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-blue)">Ⅱ号矿体</text>
+
+      <!-- 中点法与外推标记 -->
+      <circle cx="142" cy="175" r="4.5" fill="var(--svg-red)"/>
+      <text x="134" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-red)">1/2 中点尖灭</text>
+      <circle cx="474" cy="178" r="4.5" fill="var(--svg-red)"/>
+      <text x="474" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-red)">无限外推</text>
+      <text x="474" y="161" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">(1/2 尖推虚线)</text>
+
+      <!-- 底部禁令条 -->
+      <rect x="32" y="346" width="482" height="32" rx="7" fill="var(--svg-surface-alt)" stroke="var(--svg-stroke)"/>
+      <text x="273" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">铁律：先连地质界线再连矿体 · 推断厚不大于实测厚 · 严禁连续外推！</text>
+
+      <!-- 右上：内插法确定可采边界计算图 -->
+      <rect x="544" y="18" width="358" height="186" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="560" y="42" font-size="12.8" font-weight="700" fill="var(--svg-text)">B. 内插法确定可采边界（相似三角形）</text>
+
+      <line x1="576" y1="68" x2="866" y2="68" stroke="var(--svg-blue)" stroke-width="2"/>
+      <text x="576" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">A(不达标)</text>
+      <text x="748" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-red)">C(可采基点)</text>
+      <text x="866" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-green)">B(达标)</text>
+
+      <line x1="576" y1="68" x2="576" y2="96" stroke="var(--svg-muted)" stroke-width="2"/>
+      <line x1="748" y1="68" x2="748" y2="122" stroke="var(--svg-red)" stroke-width="2.2"/>
+      <line x1="866" y1="68" x2="866" y2="140" stroke="var(--svg-green)" stroke-width="2.2"/>
+      <line x1="576" y1="96" x2="866" y2="140" stroke="var(--svg-green)" stroke-width="1.8"/>
+      <line x1="576" y1="96" x2="866" y2="96" stroke="var(--svg-stroke-strong)" stroke-dasharray="4 3"/>
+      <line x1="748" y1="122" x2="866" y2="122" stroke="var(--svg-purple)" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+      <text x="566" y="88" text-anchor="end" font-size="10.5" font-family="var(--font-mono)" fill="var(--svg-muted)">mA</text>
+      <text x="740" y="114" text-anchor="end" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-red)">mE</text>
+      <text x="874" y="114" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-green)">mB</text>
+      <text x="807" y="118" text-anchor="middle" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-purple)">x</text>
+      <text x="662" y="84" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--svg-blue)">← 工程间距 R →</text>
+
+      <rect x="562" y="152" width="322" height="38" rx="7" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)"/>
+      <text x="723" y="175" text-anchor="middle" font-size="13" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-blue)">x = [(mB - mE) / (mB - mA)] · R</text>
+
+      <!-- 右下：尖推 vs 平推速记卡 -->
+      <rect x="544" y="218" width="358" height="174" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="560" y="242" font-size="12.8" font-weight="700" fill="var(--svg-text)">C. 矿体边界外推规则速查（有限 vs 无限）</text>
+
+      <rect x="560" y="254" width="156" height="72" rx="8" fill="var(--svg-red-soft)" stroke="var(--svg-red)"/>
+      <text x="638" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-red)">尖推（多用于热液矿）</text>
+      <text x="638" y="294" text-anchor="middle" font-size="11" fill="var(--svg-text)">常规：间距的 <tspan font-weight="700">1/2</tspan></text>
+      <text x="638" y="313" text-anchor="middle" font-size="11" fill="var(--svg-text)">邻孔见矿化：<tspan font-weight="700" fill="var(--svg-red)">2/3</tspan></text>
+
+      <rect x="730" y="254" width="156" height="72" rx="8" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)"/>
+      <text x="808" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-blue)">平推（多用于沉积层）</text>
+      <text x="808" y="294" text-anchor="middle" font-size="11" fill="var(--svg-text)">常规：间距的 <tspan font-weight="700">1/4</tspan></text>
+      <text x="808" y="313" text-anchor="middle" font-size="11" fill="var(--svg-text)">邻孔见矿化：<tspan font-weight="700" fill="var(--svg-blue)">1/3</tspan></text>
+
+      <rect x="560" y="338" width="326" height="40" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <text x="723" y="355" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-amber)">⚠ 必背例外：米百分率圈定矿体一般不外推！</text>
+      <text x="723" y="371" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">氧化/原生界线按水平潜水面 · 不同品级用对角线连接</text>
+    </svg>`
+  },
+
+  // ========================================================================
+  // 第 8 章 · 图 8-2：平行断面法 4 大体积公式判别 & 地质块段法投影体积守恒图
+  // ========================================================================
+  {
+    id: 'fig-ch8-reserves-calc',
+    chapter: 'ch8',
+    highlightId: 'hl-8-5',
+    kind: 'svg',
+    title: '图 8-2 · 平行断面法 4 大体积公式（40% 临界值）与地质块段法投影换算守恒图（V = S·M = S\'·m\' = S\'\'·m\'\'）',
+    source: '第8章 2.pdf · P49-54, P66-67（目录红盾「重」+ 红星 ★）',
+    caption: '第 8 章 8.5 储量估算核心双图：① 左图记牢平行断面法 4 选 1 决策树（相似 <40% 用梯形 ÷2、>40% 用截锥体 ÷3、异形用似角柱体 ÷6、单断面尖灭楔 ÷2 锥 ÷3）；② 右图秒懂地质块段法投影守恒：倾角 >45° 用垂直纵投影 S\'\' 乘水平厚度 m\'\'，倾角 <45° 用水平投影 S\' 乘铅垂厚度 m\'，三角函数恰好消去，永远等于真面积 S × 真厚度 M！',
+    svg: `<svg viewBox="0 0 920 410" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
+      <rect width="920" height="410" fill="var(--svg-bg)" rx="8"/>
+
+      <!-- 左侧：平行断面法 4 大体积公式判别 -->
+      <rect x="18" y="18" width="446" height="374" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="34" y="42" font-size="13" font-weight="700" fill="var(--svg-text)">A. 平行断面法体积计算 4 大公式（★ 目录红星+重）</text>
+
+      <!-- 公式卡 1：梯形 <40% -->
+      <rect x="34" y="56" width="414" height="68" rx="8" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)"/>
+      <ellipse cx="68" cy="90" rx="18" ry="12" fill="var(--svg-blue)" opacity="0.28" stroke="var(--svg-blue)" stroke-width="1.5"/>
+      <ellipse cx="118" cy="90" rx="15" ry="10" fill="var(--svg-blue)" opacity="0.45" stroke="var(--svg-blue)" stroke-width="1.5"/>
+      <line x1="68" y1="78" x2="118" y2="80" stroke="var(--svg-blue)" stroke-dasharray="3 2"/>
+      <line x1="68" y1="102" x2="118" y2="100" stroke="var(--svg-blue)" stroke-dasharray="3 2"/>
+      <text x="150" y="77" font-size="11.8" font-weight="700" fill="var(--svg-blue)">① 相似且 (S₁-S₂)/S₁ &lt; 40% → 梯形公式</text>
+      <text x="150" y="102" font-size="13.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)">V = L · (S₁ + S₂) / 2</text>
+
+      <!-- 公式卡 2：截锥体 >40% -->
+      <rect x="34" y="134" width="414" height="68" rx="8" fill="var(--svg-red-soft)" stroke="var(--svg-red)"/>
+      <ellipse cx="68" cy="168" rx="22" ry="15" fill="var(--svg-red)" opacity="0.28" stroke="var(--svg-red)" stroke-width="1.5"/>
+      <ellipse cx="120" cy="168" rx="10" ry="7" fill="var(--svg-red)" opacity="0.55" stroke="var(--svg-red)" stroke-width="1.5"/>
+      <line x1="68" y1="153" x2="120" y2="161" stroke="var(--svg-red)" stroke-dasharray="3 2"/>
+      <line x1="68" y1="183" x2="120" y2="175" stroke="var(--svg-red)" stroke-dasharray="3 2"/>
+      <text x="150" y="155" font-size="11.8" font-weight="700" fill="var(--svg-red)">② 相似且 (S₁-S₂)/S₁ &gt; 40% → 截锥体公式</text>
+      <text x="150" y="180" font-size="13.2" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)">V = L · (S₁ + S₂ + √(S₁·S₂)) / 3</text>
+
+      <!-- 公式卡 3：似角柱体 -->
+      <rect x="34" y="212" width="414" height="68" rx="8" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <polygon points="52,256 68,230 88,244 80,264" fill="var(--svg-amber)" opacity="0.35" stroke="var(--svg-amber)" stroke-width="1.5"/>
+      <rect x="108" y="236" width="22" height="22" fill="var(--svg-amber)" opacity="0.45" stroke="var(--svg-amber)" stroke-width="1.5"/>
+      <text x="150" y="233" font-size="11.8" font-weight="700" fill="var(--svg-amber)">③ 两断面形状不同 → 似角柱体公式</text>
+      <text x="150" y="258" font-size="13.2" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)">V = L · (S₁ + S₂ + 4Sm) / 6</text>
+
+      <!-- 公式卡 4：单断面尖灭 -->
+      <rect x="34" y="290" width="414" height="86" rx="8" fill="var(--svg-green-soft)" stroke="var(--svg-green)"/>
+      <polygon points="54,316 82,316 82,354 54,354" fill="var(--svg-green)" opacity="0.3" stroke="var(--svg-green)" stroke-width="1.5"/>
+      <line x1="82" y1="316" x2="128" y2="335" stroke="var(--svg-green)" stroke-width="1.5"/>
+      <line x1="82" y1="354" x2="128" y2="335" stroke="var(--svg-green)" stroke-width="1.5"/>
+      <circle cx="128" cy="335" r="3.5" fill="var(--svg-green)"/>
+      <text x="150" y="313" font-size="11.8" font-weight="700" fill="var(--svg-green)">④ 仅一断面有面积（边缘尖灭块段）</text>
+      <text x="150" y="338" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)">楔形尖灭：V = L·S₁ / 2</text>
+      <text x="150" y="361" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-text)">锥形尖灭：V = L·S₁ / 3</text>
+
+      <!-- 右侧：地质块段法投影面积与法线厚度体积守恒 -->
+      <rect x="480" y="18" width="422" height="374" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
+      <text x="496" y="42" font-size="13" font-weight="700" fill="var(--svg-text)">B. 地质块段法投影换算守恒（绝不配错厚度!）</text>
+
+      <!-- 纵投影图（倾角 > 45°） -->
+      <rect x="496" y="56" width="390" height="126" rx="8" fill="var(--svg-surface-alt)" stroke="var(--svg-stroke)"/>
+      <polygon points="524,154 568,82 588,92 544,164" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+      <line x1="636" y1="74" x2="636" y2="168" stroke="var(--svg-blue)" stroke-width="3"/>
+      <line x1="568" y1="82" x2="636" y2="82" stroke="var(--svg-muted)" stroke-dasharray="4 3"/>
+      <line x1="544" y1="164" x2="636" y2="164" stroke="var(--svg-muted)" stroke-dasharray="4 3"/>
+      <text x="556" y="126" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-red)" transform="rotate(-58 556 123)">S, M</text>
+      <text x="646" y="124" font-size="11" font-weight="700" fill="var(--svg-blue)">S''</text>
+      <text x="594" y="160" font-size="10" font-weight="700" fill="var(--svg-text)">θ &gt; 45°</text>
+
+      <text x="676" y="84" font-size="12" font-weight="700" fill="var(--svg-red)">垂直纵投影法（陡倾 &gt; 45°）</text>
+      <text x="676" y="108" font-size="11.5" font-family="var(--font-mono)" fill="var(--svg-text)">真面积 S = S'' / sin θ</text>
+      <text x="676" y="130" font-size="11.5" font-family="var(--font-mono)" fill="var(--svg-text)">真厚度 M = m'' · sin θ</text>
+      <text x="676" y="156" font-size="11.6" font-weight="700" fill="var(--svg-blue)">配对：纵投影 S'' × 水平厚 m''</text>
+
+      <!-- 水平投影图（倾角 < 45°） -->
+      <rect x="496" y="194" width="390" height="122" rx="8" fill="var(--svg-surface-alt)" stroke="var(--svg-stroke)"/>
+      <polygon points="516,248 622,216 628,234 522,266" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="2"/>
+      <line x1="516" y1="294" x2="628" y2="294" stroke="var(--svg-blue)" stroke-width="3"/>
+      <line x1="516" y1="248" x2="516" y2="294" stroke="var(--svg-muted)" stroke-dasharray="4 3"/>
+      <line x1="628" y1="234" x2="628" y2="294" stroke="var(--svg-muted)" stroke-dasharray="4 3"/>
+      <text x="572" y="245" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-green)" transform="rotate(-17 572 242)">S, M</text>
+      <text x="572" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-blue)">S' (水平投影)</text>
+
+      <text x="676" y="220" font-size="12" font-weight="700" fill="var(--svg-green)">水平投影法（缓倾 &lt; 45°）</text>
+      <text x="676" y="244" font-size="11.5" font-family="var(--font-mono)" fill="var(--svg-text)">真面积 S = S' / cos θ</text>
+      <text x="676" y="266" font-size="11.5" font-family="var(--font-mono)" fill="var(--svg-text)">真厚度 M = m' · cos θ</text>
+      <text x="676" y="292" font-size="11.6" font-weight="700" fill="var(--svg-blue)">配对：水平投影 S' × 铅垂厚 m'</text>
+
+      <!-- 底部体积与储量总公式 -->
+      <rect x="496" y="328" width="390" height="50" rx="8" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <text x="691" y="349" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--svg-amber)">V = S·M = S'·m' = S''·m''</text>
+      <text x="691" y="369" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--svg-text)">矿石量 Q = V × 平均体重 d　｜　金属量 P = Q × 平均品位 C</text>
     </svg>`
   }
 ];

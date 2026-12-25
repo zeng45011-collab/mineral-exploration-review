@@ -11,7 +11,8 @@ window.COURSE_CHAPTERS = [
   { id: 'ch4', num: '第4章', title: '矿产预测理论与方法', files: ['第4章 1.pdf (35p)', '第4章 2新.pdf (109p)', '第4章 3.pdf (28p)'], pages: 172, tag: '理论与论述核心', tocPriority: ['4.3 预测层次划分与任务要求（课后作业 2）'] },
   { id: 'ch5', num: '第5章', title: '矿体地质研究', files: ['第5章 1.pdf (36p)', '第5章 2.pdf (40p)', '第5章 3.pdf (42p)'], pages: 118, tag: '计算题主战场', tocPriority: ['5.3 矿体变化性的数字表征方法 ★（8小节全标※ + 16点大作业）'] },
   { id: 'ch6', num: '第6章', title: '勘查工程系统', files: ['第6章 1.pdf (67p)', '第6章 2.pdf (63p)', '第6章 3.pdf (51p)'], pages: 181, tag: '工程部署与计算', tocPriority: ['6.2 勘查工程总体布置 [重]', '6.4 勘查工程的设计与施工 [难]'] },
-  { id: 'ch7', num: '第7章', title: '矿产质量研究和取样', files: ['第7章 1.pdf (71p)', '第7章 2.pdf (86p)'], pages: 157, tag: '采样加工必考点', tocPriority: ['7.2 矿产取样 [重]（小结连续5页标重点）'] }
+  { id: 'ch7', num: '第7章', title: '矿产质量研究和取样', files: ['第7章 1.pdf (71p)', '第7章 2.pdf (86p)'], pages: 157, tag: '采样加工必考点', tocPriority: ['7.2 矿产取样 [重]（小结连续5页标重点）'] },
+  { id: 'ch8', num: '第8章', title: '矿产资源/储量估算', files: ['第8章 1.pdf (62p)', '第8章 2.pdf (87p)'], pages: 149, tag: '圈矿与储量估算必考', tocPriority: ['8.1 工业指标（小结重点）', '8.2 矿体的圈定 [重] + 作业4', '8.5 储量估算方法 [重] ★'] }
 ];
 
 window.HIGHLIGHTS_DATA = [
@@ -583,5 +584,82 @@ window.HIGHLIGHTS_DATA = [
     original: '取样化验结果除供圈矿估储外，还须做三大综合研究：<br>1. <span class="hl-blue">品位统计分布特征</span>：作直方图（统计分布曲线）、确定分布类型、算统计特征值并作地质解释（检验成矿理论、预测远景）。<br>2. <span class="hl-blue">品位空间变化特征</span>：含<span class="hl-red">趋势性</span>（品位随空间位置改变，反映<span class="hl-blue">总体变化特征</span>）与<span class="hl-red">连续性</span>（相邻空间点品位变化关系，代表<span class="hl-blue">局部变化特征</span>），方法有图解法、趋势函数法、自相关函数法、变异函数法。<br>3. <span class="hl-blue">元素间相关性与控矿因素分析</span>：常用图解法、相关系数及相关比——①<span class="hl-blue">品位-厚度关系曲线</span>（脉状矿常见同升同降）；②<span class="hl-blue">垂直纵投影品位等值线图</span>（直观圈定富矿柱产状与倾伏角，指导后续工程布置）；③<span class="hl-blue">元素相关散点图</span>（如 Pb、Zn 与伴生 Cd、In、Ga 相关性）；④<span class="hl-blue">直观地质分析法</span>（叠加地质背景，如耐火黏土成矿盆地最深处 $Al_2O_3$ 与 $TiO_2$ 含量最高、耐火度最佳）。',
     plain: '化验单拿到手绝不是往储量表里一填就完事，还要“榨干数据价值”：画直方图看品位怎么分布、画等值线找富矿柱往哪斜、画散点图看主矿和伴生稀有金属是不是“绑在一起涨”，再叠回地质图找规律指导下一轮打钻！',
     analogy: '就像体检完不只看几个红箭头，而是把所有指标画成趋势图和关联图，找出“哪个部位最严重（富矿柱）、哪两项指标总一起升高（元素相关）”，精准开方子！'
+  },
+
+  // ===================== 第 8 章 矿产资源/储量估算 =====================
+  {
+    id: 'hl-8-1',
+    chapter: 'ch8',
+    tocMark: '小结标「重点」· 8.1 工业指标',
+    title: '储量计量单位与矿产工业指标两大类 10 项（边界品位 / 工业品位 / 米百分值 / 夹石剔除 / 剥采比）',
+    source: '第8章 1.pdf · P5-25 & 第8章 2.pdf · P82（小结标红重点）',
+    colorTag: 'red',
+    colorLabel: '老师标红必考',
+    importance: 3,
+    original: '1. <span class="hl-red">计量单位</span>：多数按<span class="hl-red">质量</span>计（黑色/有色/稀有金属用 <span class="hl-blue">t</span>，贵金属用 <span class="hl-blue">kg</span>，宝石用 <span class="hl-blue">ct</span>）；少数建筑/饰面石材等非金属只算<span class="hl-red">体积（m³）</span>。<br>2. <span class="hl-red">矿石质量指标（5项）</span>：①<span class="hl-red">边界品位</span>（圈定矿体时对<span class="hl-blue">单个样品</span>有用组分含量的最低要求，区分低品位矿与无矿，一般为尾矿品位的 1.5~2 倍以上且低于最低工业品位）；②<span class="hl-red">最低工业品位</span>（<span class="hl-blue">单个工程/块段</span>平均含量的最低要求，即回收价值与成本平衡、采矿利润率为零的品位，区分工业与非工业矿体，常高于边界品位）；③<span class="hl-blue">伴生组分最低含量</span>（含可顺便/单独提取的<span class="hl-blue">伴生有用组分</span>如锌矿中镓锗铟镉，以及提高主产品性能的<span class="hl-blue">伴生有益组分</span>如铁矿中稀土/硼）；④<span class="hl-blue">有害杂质最大允许含量</span>；⑤<span class="hl-blue">矿石或矿物的物理技术性能</span>。<br>3. <span class="hl-red">矿床开采技术条件指标（5项）</span>：①<span class="hl-red">最小可采厚度</span>（有工业开采价值的单层矿体最小<span class="hl-blue">真厚度</span>，区分能利用与暂不能利用）；②<span class="hl-red">最低工业米百分值</span>（= 最低工业品位 × 最小可采厚度，<span class="hl-blue">只用于厚度 &lt; 最小可采厚度、而品位 &gt; 最低工业品位</span>的薄而富矿体）；③<span class="hl-red">夹石剔除厚度（最大允许夹石厚度）</span>（夹石厚 ≥ 该指标应剔除，&lt; 则并入矿体连续采样）；④<span class="hl-blue">勘探深度</span>；⑤<span class="hl-blue">剥采比（剥离比/系数）</span>（露天开采剥离覆盖物体积/质量与矿石体积/质量之比，≤该值方可露天开采）。',
+    plain: '工业指标就是“收矿的红线说明书”：质量指标管“含金量够不够、杂质超没超”（边界品位卡单个样，最低工业品位卡整段平均）；开采技术指标管“好不好挖”（太薄不能挖，但又薄又极富就看米百分值相乘达不达标；中间夹石头太厚要剔掉，太薄就连着一起算；露天剥土太多超剥采比就得改地下开采）。',
+    analogy: '就像学校招特长生：边界品位=单科及格线（单样门槛），最低工业品位=总平均分录取线（整段盈亏线），米百分值=虽然身高没过最小可采厚度线、但特长分超高（厚×品位达标）依然破格录取！'
+  },
+  {
+    id: 'hl-8-2',
+    chapter: 'ch8',
+    tocMark: '目录标「重」· 8.2 矿体圈定 + 作业4',
+    title: '矿体圈定 5 项基本要求、5 种边界线（含内插法）、单工程/剖面圈定与有限/无限外推法则',
+    source: '第8章 1.pdf · P27-61（目录红盾「重」+ 课后作业 4）',
+    colorTag: 'red',
+    colorLabel: '老师标红必考',
+    importance: 3,
+    original: '1. <span class="hl-red">5 条基本要求</span>：①符合地质规律（<span class="hl-blue">先连地质界线，再连矿体边界</span>，常直线连，清楚可用自然曲线）；②厚度控制（工程间推断厚<span class="hl-red">不应大于</span>相邻两工程实测见矿厚，夹石同）；③按工业指标圈（有综合指标合圈、无则分圈）；④圈定顺序：<span class="hl-blue">单工程 → 剖面/平面 → 三维空间</span>（由表及里、由浅入深）；⑤<span class="hl-red">不允许连续外推</span>。<br>2. <span class="hl-red">5 种边界线</span>：①<span class="hl-blue">顶底板边界线</span>；②<span class="hl-blue">零点边界线</span>（矿体尖灭点连线，仅作辅助线，储量不可算到零点；确定法：中点法[见矿-未见矿取 1/2]、遇矿化[达边界品位一半]可<span class="hl-blue">2/3尖推</span>、自然尖灭法、地质推断法、几何法 1/2尖推或1/4平推）；③<span class="hl-blue">可采边界线</span>（按最小可采厚与最低工业品位/米百分值圈定工业矿体；两工程一合乎一不合乎且均匀渐变时用<span class="hl-red">内插法</span>：$x = \\frac{m_B - m_E}{m_B - m_A}\\cdot R$，含计算法/图解法/平行线移动法）；④<span class="hl-blue">矿石品级和类型边界线</span>（氧化/原生界线按<span class="hl-blue">水平地下潜水面</span>；不同品级一般用<span class="hl-blue">对角线</span>连接）；⑤<span class="hl-blue">储量类别边界线</span>。<br>3. <span class="hl-red">单工程圈定 5 步（课后作业 4 核心）</span>：按边界品位初圈 → 按夹石剔除厚度剔夹石 → 算平均品位 → 检最小可采厚/米百分率 → 复杂无法剔除段连续圈定。<br>4. <span class="hl-red">有限外推 vs 无限外推</span>：边部有相邻工程且实际间距 < 对应资源量间距为<span class="hl-red">有限外推</span>（1/2尖推或1/4平推；邻孔见矿化可<span class="hl-blue">2/3尖推或1/3平推</span>）；无相邻工程或实距 > 对应间距为<span class="hl-red">无限外推</span>（1/2尖推或1/4平推）。<span class="hl-red">铁律</span>：<span class="hl-blue">米百分率圈定矿体一般不外推</span>；<span class="hl-blue">热液金属矿多尖推，沉积层状矿多平推</span>！被断层切割只能推至断层边界。',
+    plain: '圈矿就像给地下矿体“精准描边”：先画断层地层再描矿体，绝不能在两个钻孔之间凭空把矿画得比两边都胖！遇到钻孔一头有矿一头没矿，正常推到正中间（1/2尖推）或平切 1/4；如果旁边钻孔有弱矿化，可以多给点面子推到 2/3；薄富的米百分率矿体不准外推！课后作业 4（ZK3 中 H23~H25 夹石厚 3m ≥ 剔除厚 2m 必须拆成Ⅰ、Ⅱ两矿体）就是最典型的单工程圈矿实战！',
+    analogy: '就像切牛排分肥瘦：先去掉大片筋膜（夹石≥剔除厚必须剔除），两块之间如果没切到绝不能脑补中间鼓大包，遇到断层就一刀止步绝不越界！'
+  },
+  {
+    id: 'hl-8-3',
+    chapter: 'ch8',
+    title: '三大储量估算图件（勘探线剖面图 / 中段平面图 / 矿体纵投影图）与面积测定 5 法',
+    source: '第8章 2.pdf · P3-17, P83-84',
+    colorTag: 'blue',
+    colorLabel: '老师标蓝重点',
+    importance: 2,
+    original: '1. <span class="hl-red">三大估算图件（比例尺一般 1:500~1:2000）</span>：<br>• <span class="hl-blue">勘探线剖面图</span>（垂走向反映倾斜方向特征，是<span class="hl-red">垂直断面法</span>必备图件及编制其他综合图件依据）；<br>• <span class="hl-blue">中段地质平面图</span>（同一标高水平断面，比例尺 1:500~1:1000，是坑道勘探<span class="hl-red">水平断面法</span>主要图件）；<br>• <span class="hl-blue">矿体纵投影图</span>（平行走向投影，是<span class="hl-red">地质块段法、开采块段法</span>基本图纸；矿体总倾角 <span class="hl-blue">&gt;45° 用垂直纵投影图</span>，<span class="hl-blue">&lt;45° 用水平投影图</span>，<span class="hl-blue">~45° 用倾斜投影图</span>）。<br>2. <span class="hl-red">矿体（块段）面积测定 5 法</span>：①<span class="hl-blue">求积仪法</span>（曾用最多，适不规则复杂曲线）；②<span class="hl-blue">曲线仪法</span>（等距平行线总长×间距，测三次取均）；③<span class="hl-blue">方格纸法</span>（1cm 网格中心点，<span class="hl-blue">点落边界算半点</span>，测三次取均）；④<span class="hl-blue">几何法</span>（规则图形分三角/矩形/梯形）；⑤<span class="hl-red">计算机软件读取法（AutoCAD / MapGIS，现今常用）</span>。',
+    plain: '不同估算方法配不同底图：垂直断面法看勘探线剖面图，水平断面法看中段平面图，块段法看投影图（陡矿 >45° 往竖墙投，缓矿 <45° 往地板投）。量面积现在主要靠 CAD/MapGIS 直接读，手工经典法记住“方格纸压线算半个点”！',
+    analogy: '就像拍X光选机位：陡立的薄墙从侧面投影面积最清晰（垂直纵投影），平躺的煎饼从头顶俯拍最清晰（水平投影）。'
+  },
+  {
+    id: 'hl-8-4',
+    chapter: 'ch8',
+    title: '估算参数测定与计算：钻孔厚度换算、线/面/体平均品位加权与特高品位（6~8倍）处理',
+    source: '第8章 2.pdf · P18-41, P84',
+    colorTag: 'red',
+    colorLabel: '老师标红必考',
+    importance: 3,
+    original: '1. <span class="hl-red">钻孔厚度计算</span>：垂直矿层 $m=l/n$；直孔与矿体成角 $m=l\\cos\\beta$；斜孔斜交 $m=l\\cos(\\beta-\\alpha)$（$\\alpha$ 天顶角、$\\beta$ 矿体倾角）；不垂走向时真厚 $m=\\frac{l}{n}(\\sin\\alpha\\sin\\beta\\cos\\gamma\\pm\\cos\\alpha\\cos\\beta)$，铅垂厚 $m\'=\\frac{l}{n}(\\sin\\alpha\\tan\\beta\\cos\\gamma\\pm\\cos\\alpha)$，水平厚 $m\'\'=\\frac{l}{n}(\\sin\\alpha\\cos\\gamma\\pm\\cos\\alpha\\cot\\beta)$（<span class="hl-red">钻孔倾向与矿体倾向相反用“+”，相同用“-”</span>）。<br>2. <span class="hl-red">平均品位加权铁律（线→面→体）</span>：①<span class="hl-blue">单工程（线平均）</span>：等距与厚有关用<span class="hl-blue">厚度 m</span>加权；不等距与厚无关用<span class="hl-blue">控制长度 L</span>加权；均不等且相关用<span class="hl-blue">乘积 Lm</span>加权；钻孔样长不等用<span class="hl-blue">样长 l</span>加权；②<span class="hl-blue">断面（面平均）</span>：用各工程<span class="hl-blue">间距 L</span>加权；③<span class="hl-blue">矿体/块段（体平均）</span>：断面面积差大用<span class="hl-blue">断面面积 S</span>加权，或按<span class="hl-blue">体积 V / 矿石量 Q</span>加权。<br>3. <span class="hl-red">特高品位（高于一般样品 6~8 倍）</span>：多见于组分极不均匀矿床。确定两步：①先送<span class="hl-blue">副样</span>查是否化验差错；②无误再到采样点查取样（有误则作废，确系特高再处理）。<span class="hl-red">4 种处理方法</span>：①直接<span class="hl-blue">去除</span>；②用<span class="hl-blue">整个坑道或块段平均品位</span>代替；③用<span class="hl-blue">相邻 2~3 个样品平均品位</span>代替；④用<span class="hl-blue">一般品位最高值</span>代替。',
+    plain: '算平均品位切忌瞎平均：谁不均匀就拿谁当权重（单工程看厚度/长度、断面看工程间距、块段看面积/体积/矿石量）！遇到鹤立鸡群、比别人高 6~8 倍的“特高品位”，千万别直接拉高全矿平均值——先送副样查化验、再去现场查采样，真没错就用“削峰四招”（去掉 / 换块段均值 / 换邻样均值 / 换常规最高值）温和压平！',
+    analogy: '特高品位就像统计全班平均零花钱时混进了一位首富之子（比大家高 8 倍），若直接算平均会让全班显得人人百万富翁，必须核实后再用削峰法处理！'
+  },
+  {
+    id: 'hl-8-5',
+    chapter: 'ch8',
+    tocMark: '目录标「重」+ 红星 ★ · 8.5 核心必考',
+    title: '矿产资源/储量估算核心方法：平行/不平行断面法（4式+40%临界）与地质/开采块段法',
+    source: '第8章 1.pdf · P03 & 第8章 2.pdf · P42-74, P85（双红盾「重」+ 红星 ★）',
+    colorTag: 'red',
+    colorLabel: '老师标红必考',
+    importance: 3,
+    original: '1. <span class="hl-red">传统几何学方法</span>（50年代引入，将复杂矿体转化为等体积简单几何体并均匀化，简便灵活）：<br>• <span class="hl-red">①平行断面法（7步：划块→测面积→算体积→算平均体重/品位→算矿石量 Q=V·d̄→算金属量 P=Q·C̄→汇总）</span>：<br>　– 形状相似且相对面积差 $\\frac{S_1-S_2}{S_1} < 40\\%$ → <span class="hl-red">梯形公式</span> $V = \\frac{L(S_1+S_2)}{2}$；<br>　– 形状相似且相对面积差 $> 40\\%$ → <span class="hl-red">截锥体公式</span> $V = \\frac{L(S_1+S_2+\\sqrt{S_1S_2})}{3}$；<br>　– 形状不同（无对应边相等）→ <span class="hl-red">似角柱体公式</span> $V = \\frac{L(S_1+S_2+4S_m)}{6}$；<br>　– 单断面尖灭：楔形尖灭 $V=\\frac{LS_1}{2}$，锥形尖灭 $V=\\frac{LS_1}{3}$。<br>• <span class="hl-blue">②不平行断面法</span>：区别在于先算平均间距 $L$——形态简单交角 $<10°$ 用 $L=\\frac{L_1+L_2}{2}$，$>10°$ 用 $L=\\frac{\\alpha}{\\sin\\alpha}\\cdot\\frac{L_1+L_2}{2}$（$\\alpha$弧度）；形态复杂 $L_1=S_1\'/a_1, L_2=S_2\'/a_2, L=L_1+L_2$。<br>• <span class="hl-red">③地质块段法</span>：投影图划块、块内算术平均，$V_i=S_i\\bar{m}_i, Q_i=V_i\\bar{d}_i, P_i=Q_i\\bar{C}_i$。核心投影铁律：<span class="hl-red">投影面积 × 投影面法线厚度 = 真面积 × 真厚度</span>（$V = S\\cdot M = S\'\\cdot m\' = S\'\'\\cdot m\'\'$，即纵投影配水平厚、水平投影配铅垂厚、真面积配真厚；>45° 纵投影，<45° 水平投影）。<br>• <span class="hl-blue">④开采块段法</span>：以坑道为主、适用脉状/薄层状，分<span class="hl-blue">四面/三面/二面圈定</span>；开拓水平以上用开采块段法或断面法，深部用地质块段法。<br>2. <span class="hl-blue">现代统计学方法</span>：①距离加权法；②相关分析法；③克里格法。<br>3. <span class="hl-blue">体重测定规范</span>：致密块状小体重≥30个；裂隙发育增采 2~3 个大体重校正；松散矿石采大体重≥3个；<span class="hl-red">湿度 ≥3% 必须湿度校正</span>。',
+    plain: '第 8 章最核心的「重 + ★」双标必考大块！断面法记住“40% 判梯形还是截锥体，形状不同用似角柱体，一头尖灭楔除 2、锥除 3”；地质块段法记住一个绝不出错的守恒口诀：“竖墙投影（纵投影）× 水平厚 = 地板投影（水平投影）× 铅垂厚 = 真面积 × 真厚度”！',
+    analogy: '就像算一根胡萝卜的体积：断面法是把胡萝卜等距切几刀量每个圆片面积（两头粗细差不多用梯形，一头粗一头细超40%用截锥体，尖尾巴用锥体除3）；地质块段法是把一块倾斜板状奶酪先拍投影再乘垂直投影面的厚度，体积一分不差！'
+  },
+  {
+    id: 'hl-8-6',
+    chapter: 'ch8',
+    title: '矿产资源/储量三大误差分类（地质/技术/方法误差）与三种误差检查方法',
+    source: '第8章 2.pdf · P76-81, P86',
+    colorTag: 'blue',
+    colorLabel: '老师标蓝重点',
+    importance: 2,
+    original: '1. <span class="hl-red">按性质分三大误差</span>：<br>• <span class="hl-blue">地质误差</span>（一般很大）：缺乏工程控制时对矿体形态与品位作不正确内插/外推所致；减小途径：①加强地质研究；②结合物探提高认识可靠性。<br>• <span class="hl-blue">技术误差</span>：储量参数测定不准确所致（设备不完善/条件改变/人为失误）；解决：反复测量取平均、用校正系数或高精度新方法，可用重复测量法与检查测量法估计。<br>• <span class="hl-blue">方法误差</span>：选用不同储量估算方法或算术/加权平均法所致；减小：按矿体特征与工程布置选对方法。斯米尔诺夫（1950）结论：①不同估算方法结果很接近（一般差 <span class="hl-blue">1%~5%</span>）；②<span class="hl-red">繁杂的方法不一定比简单方法精度高</span>。<br>2. <span class="hl-blue">误差检查 3 法</span>：①重复测量法；②检查测量法；③探采技术对比法。精度估计：参数精度评价储量精度、储量区间估计。',
+    plain: '储量算不准无非三个锅：猜错地下矿体长相（地质误差，最大也最难消）、尺子天平化验量歪了（技术误差，重测校正能消）、公式挑得不够合适（方法误差，其实各方法只差1%~5%，不是越复杂越准！）。',
+    analogy: '就像估算西瓜重量：猜错瓜里面空不空心是地质误差，秤不准是技术误差，拿球体还是椭球体公式算是方法误差（差别很小，不用迷信复杂公式）。'
   }
 ];

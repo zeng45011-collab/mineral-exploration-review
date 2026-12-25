@@ -25,7 +25,7 @@
   const DICT_MAP = {};
   DICTIONARY.forEach(d => { DICT_MAP[d.id] = d; });
 
-  // 40 个核心易混术语与 43 条章节标色考点的精准原位挂载（100% 全覆盖，零割裂）
+  // 46 个核心易混术语与 50 条章节标色考点的精准原位挂载（全 8 章 100% 覆盖，零割裂）
   const HIGHLIGHT_TERMS_MAP = {
     'hl-1-1': ['dict-1'],
     'hl-1-5': ['dict-2'],
@@ -56,7 +56,11 @@
     'hl-7-1': ['dict-33'],
     'hl-7-3': ['dict-34', 'dict-35'],
     'hl-7-4': ['dict-36', 'dict-37'],
-    'hl-7-5': ['dict-38', 'dict-39', 'dict-40']
+    'hl-7-5': ['dict-38', 'dict-39', 'dict-40'],
+    'hl-8-1': ['dict-41', 'dict-42'],
+    'hl-8-2': ['dict-43'],
+    'hl-8-4': ['dict-44'],
+    'hl-8-5': ['dict-45', 'dict-46']
   };
 
   // 反查每个术语挂载在哪个知识点上（供全局搜索精准定位）
@@ -401,7 +405,7 @@
         <div class="page-eyebrow">福州大学紫金地矿 · 资源勘查工程 · 期末闭卷冲刺工作台</div>
         <h1 class="page-title">《矿产勘查学》图文一体化期末复习工作台</h1>
         <p class="page-desc">
-          已逐页审查老师全部 <strong>20 份授课课件（第 1–7 章，1,075 页）</strong>及每章目录与小结。按章节将<strong>目录标星(★)/标「重」「难」核心重点、标色原话、大白话与类比、${DIAGRAMS.length} 张真实立体地质插画、${DICTIONARY.length} 个易混术语口诀</strong>直接融合在对应知识点位置，并内置<strong>第 5 章计算题保姆级专题与 16 点课后大作业全解</strong>。
+          已逐页审查老师全部 <strong>22 份授课课件（第 1–8 章，1,224 页）</strong>及每章目录与小结。按章节将<strong>目录标星(★)/标「重」「难」核心重点、标色原话、大白话与类比、${DIAGRAMS.length} 张真实立体地质插画与原理图、${DICTIONARY.length} 个易混术语口诀</strong>直接融合在对应知识点位置，全部 <strong>6 大题型题库与两套 100 分全真模拟卷均 100% 紧扣目录标星/标重重点重制</strong>。
         </p>
       </div>
 
@@ -414,7 +418,7 @@
         <div class="stat-card">
           <div class="stat-label">实景地质插画 &amp; 作业标准图</div>
           <div class="stat-value">${DIAGRAMS.length} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">张</span></div>
-          <div class="stat-sub">含第5章16点大作业精确坐标曲线图</div>
+          <div class="stat-sub">含第5章16点作业图与第8章圈矿/断面图</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">内联易混术语与口诀</div>
@@ -434,7 +438,7 @@
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="pill pill-toc-star">★ 课件目录特殊标记核查</span>
-              <strong style="font-size:15.5px;">全书 20 份课件目录中标红星（★）、标「重」/「难」及课后作业清单</strong>
+              <strong style="font-size:15.5px;">全书 22 份课件目录中标红星（★）、标「重」/「难」及 4 次课后作业清单</strong>
             </div>
             <p style="margin:4px 0 0;font-size:12.8px;color:var(--text-muted);">
               逐页核对老师原版 PPT 目录页图形徽章（红星 ★、红色盾牌「重」与「难」）及章节小结，点击任意章节直达核心复习区：
@@ -523,10 +527,10 @@
       <div class="module-grid" style="margin-top:0;">
         <button type="button" class="module-entry" data-jump-route="exam-types" data-jump-subtab="cloze">
           <div class="module-entry-head">
-            <h3>按期末 6 大题型逐步击破</h3>
-            <span class="pill pill-amber">直击采分点</span>
+            <h3>按期末 6 大题型逐步击破（目录重点专版）</h3>
+            <span class="pill pill-toc-star">★ 紧扣目录标星/重/难</span>
           </div>
-          <p>48 条磨砂挖空、8 张易混对比表+16 单选、26 陷阱判断、18 简答口诀、12 组公式+9 道课件原例与16点作业精讲+在线验算台、6 篇总分总论述范文。</p>
+          <p>${(EXAM_TYPES.cloze || []).length} 条目录重点挖空、${(EXAM_TYPES.choiceTables || []).length} 张易混对比表+${(EXAM_TYPES.choiceQuestions || []).length} 单选、${(EXAM_TYPES.judgements || []).length} 陷阱判断、${(EXAM_TYPES.shortAnswers || []).length} 简答口诀、${((EXAM_TYPES.calculations && EXAM_TYPES.calculations.formulas) || []).length} 组公式+${((EXAM_TYPES.calculations && EXAM_TYPES.calculations.workedExamples) || []).length} 道原例与作业精讲+在线验算台、${(EXAM_TYPES.essays || []).length} 篇总分总论述范文。</p>
         </button>
 
         <button type="button" class="module-entry" data-jump-route="mock-exams" data-jump-mock="exam-a">
@@ -534,7 +538,7 @@
             <h3>两套 100 分全真期末模拟卷（A / B 卷）</h3>
             <span class="pill pill-purple">自动判分 + PDF打印</span>
           </div>
-          <p>A 卷巩固标色基础，B 卷攻克综合陷阱。客观题 50 分一键判分，主观题 50 分采分点自评核算，支持导出整洁空白卷或含解析版。</p>
+          <p>全面重写！A 卷紧扣全 8 章目录标星/标重核心主干，B 卷深挖目录重点细微陷阱与 4 次课后作业。客观题 50 分一键判分，主观题 50 分采分点自评核算。</p>
         </button>
       </div>
     `;
@@ -953,7 +957,7 @@
               </div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
                 <span class="pill pill-gray">${chapterLabel(it.chapter)}</span>
-                <span class="pill pill-blue">${it.tag}</span>
+                <span class="pill ${/[★重难]|作业|重点/.test(it.tag) ? 'pill-toc-star' : 'pill-blue'}">${it.tag}</span>
               </div>
             </div>
           `).join('')}
@@ -995,9 +999,12 @@
           const picked = state.mcqAnswers[q.id];
           return `
             <div class="mcq-card" id="${q.id}">
-              <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;align-items:flex-start;">
                 <div style="font-size:14.8px;font-weight:600;">${idx + 1}. ${q.stem}</div>
-                <span class="pill pill-gray" style="height:fit-content;">${chapterLabel(q.chapter)}</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;">
+                  ${q.tocTag ? `<span class="pill pill-toc-star">${q.tocTag}</span>` : ''}
+                  <span class="pill pill-gray">${chapterLabel(q.chapter)}</span>
+                </div>
               </div>
               <div class="exam-options">
                 ${q.options.map(opt => {
@@ -1043,7 +1050,8 @@
                 <div class="judge-stmt">
                   <span class="mono" style="color:var(--text-faint);margin-right:8px;">${String(idx + 1).padStart(2, '0')}</span>
                   ${j.stmt}
-                  <span class="pill pill-gray" style="margin-left:8px;">${chapterLabel(j.chapter)}</span>
+                  ${j.tocTag ? `<span class="pill pill-toc-star" style="margin-left:8px;">${j.tocTag}</span>` : ''}
+                  <span class="pill pill-gray" style="margin-left:6px;">${chapterLabel(j.chapter)}</span>
                 </div>
                 <div class="judge-actions">
                   <button type="button" class="judge-btn ${trueCls}" data-judge-id="${j.id}" data-judge-val="true">✓ 正确</button>
@@ -1074,6 +1082,7 @@
               <button type="button" class="qa-header" data-qa-toggle="${s.id}">
                 <div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                    ${s.tocTag ? `<span class="pill pill-toc-star">${s.tocTag}</span>` : ''}
                     <span class="pill pill-gray">${chapterLabel(s.chapter)}</span>
                     <span class="pill pill-amber">${starsHTML(s.importance)}</span>
                     <span style="font-size:12px;font-family:var(--font-mono);color:var(--text-faint);">${s.source}</span>
@@ -1115,6 +1124,7 @@
             <strong style="font-size:16px;color:var(--accent-text);">🧮 互动公式验算台（支持一键载入课件例题与课后作业验证）</strong>
             <div class="tabs-bar">
               <button type="button" class="tab-btn ${state.calcToolTab === 'var' ? 'active' : ''}" data-calc-tab="var">矿体变化性全套</button>
+              <button type="button" class="tab-btn ${state.calcToolTab === 'reserve' ? 'active' : ''}" data-calc-tab="reserve">第8章断面储量/内插</button>
               <button type="button" class="tab-btn ${state.calcToolTab === 'bore' ? 'active' : ''}" data-calc-tab="bore">换层孔深验算</button>
               <button type="button" class="tab-btn ${state.calcToolTab === 'sample' ? 'active' : ''}" data-calc-tab="sample">切乔特与涂蜡体重</button>
             </div>
@@ -1243,10 +1253,10 @@
 
     return `
       <div class="page-header">
-        <div class="page-eyebrow">二、专项提分刷题 · 严格对标期末 6 大题型</div>
-        <h1 class="page-title">按期末题型逐步击破</h1>
+        <div class="page-eyebrow">二、专项提分刷题 · 100% 紧扣全 8 章目录标星(★)/「重」「难」重点</div>
+        <h1 class="page-title">按期末题型逐步击破（目录重点专版）</h1>
         <p class="page-desc">
-          严格按 <strong>填空(20) + 选择(20) + 判断(10) + 简答(20) + 计算(10) + 论述(20)</strong> 拆解全部高频采分点、易混对比、课件例题与高分范文。
+          严格按 <strong>填空(20) + 选择(20) + 判断(10) + 简答(20) + 计算(10) + 论述(20)</strong> 命制，全面锚定全 8 章课件目录红星(★)、红色盾牌「重」「难」、第5章全部※节及 4 次课后作业。
         </p>
       </div>
 
@@ -1280,6 +1290,28 @@
           <button type="button" class="icon-btn primary" id="runVarCalcBtn" style="height:auto;padding:0 18px;">实时计算</button>
         </div>
         <div class="calc-result" id="calcVarOut" style="margin-top:12px;"></div>
+      `;
+    }
+    if (state.calcToolTab === 'reserve') {
+      return `
+        <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">① 平行断面法体积（自动判别 40% 梯形 vs 截锥体）+ 湿度≥3%校正 + 矿石量/金属量</div>
+        <div class="calc-grid">
+          <div><label class="field-label">较大断面面积 S1 (m²)</label><input type="number" step="10" id="resS1" class="field-input" value="600"/></div>
+          <div><label class="field-label">较小断面面积 S2 (m²)</label><input type="number" step="10" id="resS2" class="field-input" value="300"/></div>
+          <div><label class="field-label">两平行剖面间距 L (m)</label><input type="number" step="5" id="resL" class="field-input" value="80"/></div>
+          <div><label class="field-label">矿石体重 d (t/m³)</label><input type="number" step="0.05" id="resD" class="field-input" value="2.80"/></div>
+          <div><label class="field-label">矿石湿度 B (%，≥3%自动校正)</label><input type="number" step="0.5" id="resB" class="field-input" value="0"/></div>
+          <div><label class="field-label">S1 / S2 平均品位 C1, C2 (%)</label><div style="display:flex;gap:6px;"><input type="number" step="0.1" id="resC1" class="field-input" value="1.40"/><input type="number" step="0.1" id="resC2" class="field-input" value="0.80"/></div></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin:10px 0 8px;">② 可采边界计算内插法：x = [(mB - mE) / (mB - mA)] · R</div>
+        <div class="calc-grid">
+          <div><label class="field-label">不合格工程 mA (% 或 m)</label><input type="number" step="0.05" id="intMA" class="field-input" value="0.20"/></div>
+          <div><label class="field-label">合格工程 mB (% 或 m)</label><input type="number" step="0.05" id="intMB" class="field-input" value="0.70"/></div>
+          <div><label class="field-label">最低工业指标 mE (% 或 m)</label><input type="number" step="0.05" id="intME" class="field-input" value="0.30"/></div>
+          <div><label class="field-label">两工程间距 R (m)</label><input type="number" step="5" id="intR" class="field-input" value="100"/></div>
+        </div>
+        <button type="button" class="icon-btn primary" id="runReserveCalcBtn">实时计算断面储量与内插边界</button>
+        <div class="calc-result" id="calcReserveOut" style="margin-top:12px;"></div>
       `;
     }
     if (state.calcToolTab === 'bore') {
@@ -1407,6 +1439,52 @@
           </table>
         </div>
       </details>
+    `;
+  }
+
+  function computeReserveTool() {
+    const out = document.getElementById('calcReserveOut');
+    if (!out) return;
+    const rawS1 = parseFloat(document.getElementById('resS1').value);
+    const rawS2 = parseFloat(document.getElementById('resS2').value);
+    const L = parseFloat(document.getElementById('resL').value);
+    const dRaw = parseFloat(document.getElementById('resD').value);
+    const B = parseFloat(document.getElementById('resB').value) || 0;
+    const C1 = parseFloat(document.getElementById('resC1').value) || 0;
+    const C2 = parseFloat(document.getElementById('resC2').value) || 0;
+
+    const Smax = Math.max(rawS1, rawS2);
+    const Smin = Math.min(rawS1, rawS2);
+    const diffPct = Smax > 0 ? ((Smax - Smin) / Smax) * 100 : 0;
+    const isFrustum = diffPct > 40;
+    const V = isFrustum
+      ? (L * (rawS1 + rawS2 + Math.sqrt(Math.max(0, rawS1 * rawS2)))) / 3
+      : (L * (rawS1 + rawS2)) / 2;
+    const dDry = B >= 3 ? dRaw * (1 - B / 100) : dRaw;
+    const Q = V * dDry;
+    const Cbar = (rawS1 + rawS2) > 0 ? (C1 * rawS1 + C2 * rawS2) / (rawS1 + rawS2) : 0;
+    const P = Q * (Cbar / 100);
+
+    const mA = parseFloat(document.getElementById('intMA').value);
+    const mB = parseFloat(document.getElementById('intMB').value);
+    const mE = parseFloat(document.getElementById('intME').value);
+    const R = parseFloat(document.getElementById('intR').value);
+    const xDist = (mB - mA) !== 0 ? ((mB - mE) / (mB - mA)) * R : NaN;
+
+    out.innerHTML = `
+      <div><strong>① 平行断面法判定：</strong>相对面积差 <span class="mono">${diffPct.toFixed(1)}%</span> ${isFrustum ? '<span class="pill pill-red">&gt;40% → 选用截锥体公式</span>' : '<span class="pill pill-green">&lt;40% → 选用梯形公式</span>'}</div>
+      <div style="margin-top:6px;">
+        <strong>块段体积 V = <span class="mono" style="color:var(--accent-text);">${V.toFixed(1)} m³</span></strong> ｜
+        <strong>采纳体重 = <span class="mono">${dDry.toFixed(3)} t/m³</span></strong>${B >= 3 ? ` (湿度 ${B}%≥3% 已校正)` : ''} ｜
+        <strong>面积加权品位 C̄ = <span class="mono">${Cbar.toFixed(2)}%</span></strong>
+      </div>
+      <div style="margin-top:4px;">
+        <strong>矿石储量 Q = <span class="mono">${Q.toFixed(1)} t</span></strong> ｜
+        <strong>金属储量 P = <span class="mono" style="color:var(--accent-text);">${P.toFixed(1)} t</span></strong>
+      </div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-subtle);">
+        <strong>② 可采边界内插法：</strong>${!Number.isNaN(xDist) ? `距合格工程 B 的距离 <strong>x = <span class="mono" style="color:var(--accent-text);">${xDist.toFixed(2)} m</span></strong>（距不合格工程 A 为 <span class="mono">${(R - xDist).toFixed(2)} m</span>）` : '请确保 mB ≠ mA。'}
+      </div>
     `;
   }
 
@@ -1767,6 +1845,7 @@
 
     if (state.route === 'exam-types' && state.examTypeTab === 'calc') {
       if (state.calcToolTab === 'var') computeVarTool();
+      else if (state.calcToolTab === 'reserve') computeReserveTool();
       else if (state.calcToolTab === 'bore') computeBoreTool();
       else computeSampleTool();
     }
@@ -1823,7 +1902,7 @@
     const matches = q ? idx.filter(item => item.text.includes(q)).slice(0, 24) : idx.slice(0, 10);
 
     if (matches.length === 0) {
-      resBox.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px;">未找到与“${escapeHTML(query)}”相关的内容，可尝试：切乔特、122b、相依系数、换层孔深、勘查类型、重砂、平硐。</div>`;
+      resBox.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px;">未找到与“${escapeHTML(query)}”相关的内容，可尝试：平行断面、截锥体、边界品位、夹石剔除、切乔特、122b、相依系数、换层孔深、勘查类型、重砂。</div>`;
       return;
     }
 
@@ -2086,6 +2165,7 @@
         return;
       }
       if (target.closest('#runVarCalcBtn')) { computeVarTool(); return; }
+      if (target.closest('#runReserveCalcBtn')) { computeReserveTool(); return; }
       if (target.closest('#runBoreCalcBtn')) { computeBoreTool(); return; }
       if (target.closest('#runSampleCalcBtn')) { computeSampleTool(); return; }
 

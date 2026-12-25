@@ -37,7 +37,7 @@
         <button class="nav-item active" data-route="overview" type="button">
           <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>复习总览与进度</span>
-          <span class="nav-item-meta">7章</span>
+          <span class="nav-item-meta">8章</span>
         </button>
 
         <div class="nav-group-label">一、按章节一站式精学（文+图+大白话）</div>
@@ -76,22 +76,27 @@
           <span>第7章 · 质量研究与取样</span>
           <span class="nav-item-meta">6点·重</span>
         </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch8" type="button">
+          <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">08</span>
+          <span>第8章 · 资源储量估算</span>
+          <span class="nav-item-meta">★重·6点</span>
+        </button>
 
-        <div class="nav-group-label">二、按期末 6 大题型刷题</div>
+        <div class="nav-group-label">二、按期末 6 大题型刷题（紧扣目录重点）</div>
         <button class="nav-item" data-route="exam-types" data-subtab="cloze" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">一</span>
           <span>填空题（20分）</span>
-          <span class="nav-item-meta">48条</span>
+          <span class="nav-item-meta">54条</span>
         </button>
         <button class="nav-item" data-route="exam-types" data-subtab="choice" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">二</span>
           <span>选择题（20分）</span>
-          <span class="nav-item-meta">8表16题</span>
+          <span class="nav-item-meta">9表20题</span>
         </button>
         <button class="nav-item" data-route="exam-types" data-subtab="judge" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">三</span>
           <span>判断题（10分）</span>
-          <span class="nav-item-meta">26陷阱</span>
+          <span class="nav-item-meta">28陷阱</span>
         </button>
         <button class="nav-item" data-route="exam-types" data-subtab="short" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">四</span>
@@ -101,7 +106,7 @@
         <button class="nav-item" data-route="exam-types" data-subtab="calc" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">五</span>
           <span>计算题（10分）</span>
-          <span class="nav-item-meta">9原例+作业</span>
+          <span class="nav-item-meta">11原例+作业</span>
         </button>
         <button class="nav-item" data-route="exam-types" data-subtab="essay" type="button">
           <span style="width:18px;text-align:center;font-size:11.5px;font-family:var(--font-mono);color:var(--text-faint)">六</span>
@@ -112,12 +117,12 @@
         <div class="nav-group-label">三、两套全真期末模拟卷</div>
         <button class="nav-item" data-route="mock-exams" data-mock="exam-a" type="button">
           <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>模拟卷 A（基础重点）</span>
+          <span>模拟卷 A（目录主干）</span>
           <span class="nav-item-meta">100分</span>
         </button>
         <button class="nav-item" data-route="mock-exams" data-mock="exam-b" type="button">
           <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>模拟卷 B（综合拔高）</span>
+          <span>模拟卷 B（拔高陷阱）</span>
           <span class="nav-item-meta">100分</span>
         </button>
       </nav>
@@ -126,7 +131,7 @@
         <div class="mastery-mini">
           <div class="mastery-mini-row">
             <span>全局复习掌握度</span>
-            <strong id="sidebarMasteryText">0 / 108 (0%)</strong>
+            <strong id="sidebarMasteryText">0 / 120 (0%)</strong>
           </div>
           <div class="progress-bar-track">
             <div class="progress-bar-value" id="sidebarMasteryFill" style="width: 0%"></div>
@@ -172,7 +177,7 @@
     <div class="search-modal">
       <div class="search-input-row">
         <span style="color:var(--text-muted)">🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="输入关键词，如：切乔特、122b、相依系数、换层孔深、勘查类型、重砂..." autocomplete="off" />
+        <input type="text" id="globalSearchInput" placeholder="输入关键词，如：平行断面、截锥体、边界品位、夹石剔除、切乔特、122b、相依系数、换层孔深..." autocomplete="off" />
         <span class="kbd-badge">ESC</span>
       </div>
       <div class="search-results" id="globalSearchResults"></div>
